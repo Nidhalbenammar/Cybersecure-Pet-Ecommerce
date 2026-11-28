@@ -6,11 +6,71 @@
 <main class="container-fluid px-4 py-4">
     <section class="hero-banner p-4 p-lg-5 text-dark">
         <div class="row align-items-center">
-            <div class="col-lg-7">
-                <p class="fw-bold mb-2">Discover it now</p>
+            <div class="col-lg-7 py-3">
+                <p class="hero-eyebrow mb-2">Discover it now</p>
                 <h1 class="display-5 mb-3">Food, accessories and care for cats & dogs</h1>
-                <p class="fs-5 mb-4">NiyamaPetSafe — everything your pet needs, delivered with care.</p>
-                <a class="btn btn-np" href="{{ path('app_admin_dashboard') }}">Open administration</a>
+                <p class="fs-5 mb-0">NiyamaPetSafe brings together everyday pet essentials and a caring community for dogs and cats.</p>
+            </div>
+            <div class="col-lg-5">
+                <img
+                    class="hero-pets-image"
+                    src="{{ asset('images/home-pets.jpg') }}"
+                    alt="A cat and a dog enjoying a sunny day outdoors"
+                >
+            </div>
+        </div>
+    </section>
+
+    <section class="container py-5" aria-labelledby="community-heading">
+        <div class="text-center mx-auto mb-4 community-intro">
+            <p class="hero-eyebrow mb-2">Care beyond the shop</p>
+            <h2 class="display-6 fw-bold" id="community-heading">A safer, kinder place for every pet</h2>
+            <p class="text-muted mb-0">We’re building NiyamaPetSafe to support pets and the people who care for them.</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4" id="adoption">
+                <article class="card community-card h-100">
+                    <div class="card-body p-4">
+                        <span class="community-icon mb-3" aria-hidden="true"><i class="bi bi-heart-fill"></i></span>
+                        <h3 class="h4 fw-bold">Adoption & donations</h3>
+                        <p class="text-muted">We want to help pets find loving homes and make it easier for our community to support shelters and rescue groups.</p>
+                        <span class="badge rounded-pill text-bg-warning">Coming soon</span>
+                    </div>
+                </article>
+            </div>
+            <div class="col-md-4" id="veterinary">
+                <article class="card community-card h-100">
+                    <div class="card-body p-4">
+                        <span class="community-icon mb-3" aria-hidden="true"><i class="bi bi-plus-square-fill"></i></span>
+                        <h3 class="h4 fw-bold">Veterinary care</h3>
+                        <p class="text-muted">Our vision includes helpful veterinary information and connections to professionals who keep pets healthy.</p>
+                        <span class="badge rounded-pill text-bg-warning">Coming soon</span>
+                    </div>
+                </article>
+            </div>
+            <div class="col-md-4">
+                <article class="card community-card h-100">
+                    <div class="card-body p-4">
+                        <span class="community-icon mb-3" aria-hidden="true"><i class="bi bi-bag-heart-fill"></i></span>
+                        <h3 class="h4 fw-bold">Pet essentials</h3>
+                        <p class="text-muted">Find food, accessories and care products selected with the comfort and wellbeing of cats and dogs in mind.</p>
+                        <a class="fw-bold text-dark" href="{{ path('app_home') }}#about">About our approach <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="mission-panel p-4 p-lg-5 mb-4" id="about" aria-labelledby="about-heading">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+                <p class="hero-eyebrow mb-2">About NiyamaPetSafe</p>
+                <h2 class="h2 fw-bold text-white" id="about-heading">One community, a better life for pets</h2>
+                <p class="mb-0 text-white-50">NiyamaPetSafe is a pet-care project for cat and dog families. Alongside a growing shop for daily essentials, our goal is to make room for adoption, community donations and veterinary resources—all with animal wellbeing at the heart of it.</p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <span class="mission-paw" aria-hidden="true"><i class="bi bi-paw-fill"></i></span>
             </div>
         </div>
     </section>
