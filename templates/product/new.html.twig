@@ -1,0 +1,13 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}New product{% endblock %}
+{% block page_title %}New product{% endblock %}
+{% block page_subtitle %}Upload a photo and set price, stock and promotion{% endblock %}
+
+{% block body %}
+<div class="card np-card">
+    <div class="card-body p-4">
+        {{ include('product/_form.html.twig') }}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Home{% endblock %}
+
+{% block body %}
+<main class="container-fluid px-4 py-4">
+    <section class="hero-banner p-4 p-lg-5 text-dark">
+        <div class="row align-items-center">
+            <div class="col-lg-7">
+                <p class="fw-bold mb-2">Discover it now</p>
+                <h1 class="display-5 mb-3">Food, accessories and care for cats & dogs</h1>
+                <p class="fs-5 mb-4">NiyamaPetSafe — everything your pet needs, delivered with care.</p>
+                <a class="btn btn-np" href="{{ path('app_admin_dashboard') }}">Open administration</a>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}
