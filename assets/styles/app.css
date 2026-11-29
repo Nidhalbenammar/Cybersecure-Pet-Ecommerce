@@ -8,6 +8,9 @@ body {
     font-family: "Nunito", system-ui, sans-serif;
     background: #f7f7f8;
     color: #111;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 .store-header {
@@ -32,6 +35,21 @@ body {
     color: #111;
     font-weight: 800;
     padding: 0.85rem 1rem;
+}
+
+.store-footer {
+    background: var(--np-black);
+    color: #fff;
+}
+
+.store-footer-link {
+    color: var(--np-yellow-soft);
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.store-footer-link:hover {
+    color: #fff;
 }
 
 .hero-banner {
