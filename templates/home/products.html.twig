@@ -1,0 +1,51 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Products{% endblock %}
+
+{% block body %}
+<main class="container-fluid px-4 py-4">
+    <section class="mb-4">
+        <p class="hero-eyebrow mb-2">Our shop</p>
+        <h1 class="display-6 fw-bold">Products</h1>
+    </section>
+
+    {% if categories is empty %}
+        <div class="alert alert-warning">No products are available yet.</div>
+    {% else %}
+        {% for category in categories %}
+            <section class="product-category mb-5" aria-labelledby="category-{{ category.id }}">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    {% if category.imageName %}
+                        <img class="category-thumb" src="{{ asset('uploads/categories/' ~ category.imageName) }}" alt="">
+                    {% endif %}
+                    <h2 class="h3 fw-bold mb-0" id="category-{{ category.id }}">{{ category.name }}</h2>
+                </div>
+
+                <div class="row g-4">
+                    {% for product in category.products %}
+                        <div class="col-sm-6 col-lg-3">
+                            <article class="card product-card h-100">
+                                <img
+                                    class="product-card-image"
+                                    src="{{ product.imageName ? asset('uploads/products/' ~ product.imageName) : asset('images/placeholder.svg') }}"
+                                    alt="{{ product.name }}"
+                                >
+                                <div class="card-body d-flex flex-column">
+                                    <h3 class="h5 fw-bold">{{ product.name }}</h3>
+                                    {% if product.shortDescription %}
+                                        <p class="text-muted small">{{ product.shortDescription }}</p>
+                                    {% endif %}
+                                    <div class="mt-auto d-flex align-items-center justify-content-between">
+                                        <strong class="text-dark">{{ product.price }} DT</strong>
+                                        <span class="text-muted small">Stock: {{ product.stock }}</span>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endfor %}
+    {% endif %}
+</main>
+{% endblock %}

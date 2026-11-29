@@ -26,4 +26,18 @@ class CategoryRepository extends ServiceEntityRepository
             ->getQuery()
             ->getResult();
     }
+
+    /**
+     * @return Category[]
+     */
+    public function findAllWithProducts(): array
+    {
+        return $this->createQueryBuilder('c')
+            ->innerJoin('c.products', 'p')
+            ->addSelect('p')
+            ->orderBy('c.name', 'ASC')
+            ->addOrderBy('p.name', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
 }
