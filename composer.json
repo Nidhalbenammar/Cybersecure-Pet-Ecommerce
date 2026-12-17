@@ -79,6 +79,7 @@
             "assets:install %PUBLIC_DIR%": "symfony-cmd",
             "importmap:install": "symfony-cmd"
         },
+        "serve:https": "symfony server:start --p12=var/certs/dev.p12",
         "post-install-cmd": [
             "@auto-scripts"
         ],
