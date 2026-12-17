@@ -21,46 +21,90 @@
         </div>
     </section>
 
-    <section class="container py-5" aria-labelledby="community-heading">
-        <div class="text-center mx-auto mb-4 community-intro">
-            <p class="hero-eyebrow mb-2">Care beyond the shop</p>
-            <h2 class="display-6 fw-bold" id="community-heading">A safer, kinder place for every pet</h2>
-            <p class="text-muted mb-0">We’re building NiyamaPetSafe to support pets and the people who care for them.</p>
+  
+<section class="container py-5" aria-labelledby="community-heading">
+    <div class="text-center mx-auto mb-4 community-intro">
+        <p class="hero-eyebrow mb-2">Care beyond the shop</p>
+        <h2 class="display-6 fw-bold" id="community-heading">A safer, kinder place for every pet</h2>
+        <p class="text-muted mb-0">We’re building NiyamaPetSafe to support pets and the people who care for them.</p>
+    </div>
+
+    <div class="row g-4">
+
+        {# Adoption #}
+        <div class="col-md-6 col-xl-3">
+            <article class="card community-card h-100">
+                <div class="card-body p-4">
+                    <span class="community-icon mb-3" aria-hidden="true">
+                        <i class="bi bi-heart-fill"></i>
+                    </span>
+                    <h3 class="h4 fw-bold">Adoption</h3>
+                    <p class="text-muted">
+                        Help animals find loving homes and give them a second chance.
+                    </p>
+                    <a class="fw-bold text-dark stretched-link"
+                       href="{{ path('app_adoption') }}">
+                        Discover animals <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </article>
         </div>
 
-        <div class="row g-4">
-            <div class="col-md-4" id="adoption">
-                <article class="card community-card h-100">
-                    <div class="card-body p-4">
-                        <span class="community-icon mb-3" aria-hidden="true"><i class="bi bi-heart-fill"></i></span>
-                        <h3 class="h4 fw-bold">Adoption & donations</h3>
-                        <p class="text-muted">We want to help pets find loving homes and make it easier for our community to support shelters and rescue groups.</p>
-                        <span class="badge rounded-pill text-bg-warning">Coming soon</span>
-                    </div>
-                </article>
-            </div>
-            <div class="col-md-4" id="veterinary">
-                <article class="card community-card h-100">
-                    <div class="card-body p-4">
-                        <span class="community-icon mb-3" aria-hidden="true"><i class="bi bi-plus-square-fill"></i></span>
-                        <h3 class="h4 fw-bold">Veterinary care</h3>
-                        <p class="text-muted">Our vision includes helpful veterinary information and connections to professionals who keep pets healthy.</p>
-                        <span class="badge rounded-pill text-bg-warning">Coming soon</span>
-                    </div>
-                </article>
-            </div>
-            <div class="col-md-4">
-                <article class="card community-card h-100">
-                    <div class="card-body p-4">
-                        <span class="community-icon mb-3" aria-hidden="true"><i class="bi bi-bag-heart-fill"></i></span>
-                        <h3 class="h4 fw-bold">Pet essentials</h3>
-                        <p class="text-muted">Find food, accessories and care products selected with the comfort and wellbeing of cats and dogs in mind.</p>
-                        <a class="fw-bold text-dark" href="{{ path('app_home') }}#about">About our approach <i class="bi bi-arrow-right"></i></a>
-                    </div>
-                </article>
-            </div>
+        {# Donations - Separate module #}
+        <div class="col-md-6 col-xl-3">
+            <article class="card community-card h-100">
+                <div class="card-body p-4">
+                    <span class="community-icon mb-3" aria-hidden="true">
+                        <i class="bi bi-gift-fill"></i>
+                    </span>
+                    <h3 class="h4 fw-bold">Donations</h3>
+                    <p class="text-muted">
+                        Support animal shelters and rescue groups through donations.
+                    </p>
+                </div>
+            </article>
         </div>
-    </section>
+
+        {# Veterinary care #}
+        <div class="col-md-6 col-xl-3">
+            <article class="card community-card h-100">
+                <div class="card-body p-4">
+                    <span class="community-icon mb-3" aria-hidden="true">
+                        <i class="bi bi-plus-square-fill"></i>
+                    </span>
+                    <h3 class="h4 fw-bold">Veterinary care</h3>
+                    <p class="text-muted">
+                        Discover available vet doctors that are close to you .
+                    </p>
+                    <a class="fw-bold text-dark stretched-link"
+                       href="{{ path('app_veterinary_care') }}">
+                       Find a veterinarian <i class="bi bi-arrow-right"></i>                    </a>
+                </div>
+            </article>
+        </div>
+
+        {# Pet essentials #}
+        <div class="col-md-6 col-xl-3">
+            <article class="card community-card h-100">
+                <div class="card-body p-4">
+                    <span class="community-icon mb-3" aria-hidden="true">
+                        <i class="bi bi-bag-heart-fill"></i>
+                    </span>
+                    <h3 class="h4 fw-bold">Pet essentials</h3>
+                    <p class="text-muted">
+                        Find food, accessories and care products selected for cats and dogs.
+                    </p>
+                    <a class="fw-bold text-dark"
+                       href="{{ path('app_home') }}#about">
+                        About our approach <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </article>
+        </div>
+
+    </div>
+</section>
+
 
     <section class="mission-panel p-4 p-lg-5 mb-4" id="about" aria-labelledby="about-heading">
         <div class="row align-items-center g-4">

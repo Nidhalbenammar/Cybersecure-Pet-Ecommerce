@@ -1,0 +1,114 @@
+
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Adoption Requests{% endblock %}
+{% block page_title %}Adoption Requests{% endblock %}
+{% block page_subtitle %}Manage applications submitted by visitors{% endblock %}
+
+{% block body %}
+<div class="card np-card">
+    <div class="card-body p-4">
+
+        {% if requests is empty %}
+            <div class="empty-state text-center py-5">
+                <i class="bi bi-heart fs-1 text-muted"></i>
+                <h5 class="mt-3">No adoption requests yet</h5>
+                <p class="text-muted">New applications will appear here.</p>
+            </div>
+        {% else %}
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>Applicant</th>
+                            <th>Contact</th>
+                            <th>Animal</th>
+                            <th>Housing</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th class="text-center">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for adoptionRequest in requests %}
+                            <tr>
+                                <td>
+                                    <strong>{{ adoptionRequest.fullName }}</strong>
+                                </td>
+
+                                <td>
+                                    <div>{{ adoptionRequest.email }}</div>
+                                    <small class="text-muted">
+                                        {{ adoptionRequest.phone }}
+                                    </small>
+                                </td>
+
+                                <td>
+                                    <strong>{{ adoptionRequest.animal.name }}</strong>
+                                </td>
+
+                                <td>
+                                    {{ adoptionRequest.housingType }}
+                                </td>
+
+                                <td>
+                                    {{ adoptionRequest.createdAt|date('d/m/Y') }}
+                                </td>
+
+                                <td>
+                                    {% if adoptionRequest.status == 'pending' %}
+                                        <span class="badge bg-warning text-dark">Pending</span>
+                                    {% elseif adoptionRequest.status == 'accepted' %}
+                                        <span class="badge bg-success">Accepted</span>
+                                    {% else %}
+                                        <span class="badge bg-danger">Rejected</span>
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    <div class="d-flex justify-content-center align-items-center gap-2 flex-wrap">
+
+                                        <a href="{{ path('admin_adoption_request_show', {id: adoptionRequest.id}) }}"
+                                           class="btn btn-sm btn-outline-dark">
+                                            <i class="bi bi-eye"></i> View
+                                        </a>
+
+                                        {% if adoptionRequest.status == 'pending' %}
+
+                                            <form method="post"
+                                                  action="{{ path('admin_adoption_request_accept', {id: adoptionRequest.id}) }}">
+                                                <input type="hidden" name="_token"
+                                                       value="{{ csrf_token('accept' ~ adoptionRequest.id) }}">
+
+                                                <button class="btn btn-sm btn-success" type="submit">
+                                                    <i class="bi bi-check-lg"></i> Accept
+                                                </button>
+                                            </form>
+
+                                            <form method="post"
+                                                  action="{{ path('admin_adoption_request_reject', {id: adoptionRequest.id}) }}">
+                                                <input type="hidden" name="_token"
+                                                       value="{{ csrf_token('reject' ~ adoptionRequest.id) }}">
+
+                                                <button class="btn btn-sm btn-danger" type="submit">
+                                                    <i class="bi bi-x-lg"></i> Reject
+                                                </button>
+                                            </form>
+
+                                        {% endif %}
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

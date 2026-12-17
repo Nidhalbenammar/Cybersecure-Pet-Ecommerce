@@ -36,6 +36,45 @@
     </div>
 </div>
 
+<div class="mb-3 mt-4">
+    <h2 class="h5 fw-bold">
+        <i class="bi bi-heart-fill text-success"></i>
+        Adoption Overview
+    </h2>
+    <p class="text-muted small mb-0">Overview of animals and adoption applications</p>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="stat-card stat-black p-4">
+            <div class="stat-label">Total Animals</div>
+            <div class="stat-value">{{ totalAnimals }}</div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="stat-card stat-yellow p-4">
+            <div class="stat-label">Available Animals</div>
+            <div class="stat-value">{{ availableAnimals }}</div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="stat-card stat-dark p-4">
+            <div class="stat-label">Pending Requests</div>
+            <div class="stat-value">{{ pendingRequests }}</div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="stat-card stat-soft p-4">
+            <div class="stat-label">Accepted Requests</div>
+            <div class="stat-value">{{ acceptedRequests }}</div>
+        </div>
+    </div>
+</div>
+
+
 <div class="row g-4">
     <div class="col-lg-8">
         <div class="card np-card">

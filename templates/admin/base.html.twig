@@ -30,6 +30,12 @@
         <a class="nav-link {% if app.request.attributes.get('_route') starts with 'app_product_' %}active{% endif %}" href="{{ path('app_product_index') }}">
             <i class="bi bi-box-seam-fill"></i> Products
         </a>
+        <a class="nav-link {% if app.request.attributes.get('_route') starts with 'admin_adoption_animal_' %}active{% endif %}" href="{{ path('admin_adoption_animal_index') }}">
+    <i class="bi bi-heart-fill"></i> Adoption
+</a>
+<a class="nav-link {% if app.request.attributes.get('_route') starts with 'admin_adoption_request_' %}active{% endif %}" href="{{ path('admin_adoption_request_index') }}">
+    <i class="bi bi-envelope-heart-fill"></i> Adoption Requests
+</a>
         <a class="nav-link" href="{{ path('app_home') }}">
             <i class="bi bi-shop"></i> View store
         </a>

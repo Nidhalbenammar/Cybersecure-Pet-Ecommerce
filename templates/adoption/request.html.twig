@@ -1,0 +1,72 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Adoption Request{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <div class="mb-4">
+                <a href="{{ path('app_adoption') }}" class="text-decoration-none">
+                    <i class="bi bi-arrow-left"></i> Back to adoption
+                </a>
+            </div>
+
+            <div class="card shadow-sm border-0 rounded-4">
+                <div class="card-body p-4 p-md-5">
+
+                    <h2 class="fw-bold mb-2">Adoption Application</h2>
+
+                    <p class="text-muted mb-4">
+                        You are applying to adopt
+                        <strong>{{ animal.name }}</strong>.
+                        Please complete the form below.
+                    </p>
+
+                    {{ form_start(form) }}
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            {{ form_row(form.fullName) }}
+                        </div>
+
+                        <div class="col-md-6">
+                            {{ form_row(form.email) }}
+                        </div>
+
+                        <div class="col-md-6">
+                            {{ form_row(form.phone) }}
+                        </div>
+
+                        <div class="col-md-6">
+                            {{ form_row(form.housingType) }}
+                        </div>
+
+                        <div class="col-12">
+                            {{ form_row(form.address) }}
+                        </div>
+
+                        <div class="col-12">
+                            {{ form_row(form.previousPetExperience) }}
+                        </div>
+
+                        <div class="col-12">
+                            {{ form_row(form.motivation) }}
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-success w-100 mt-4 py-2">
+                        Submit Adoption Request
+                    </button>
+
+                    {{ form_end(form) }}
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}
