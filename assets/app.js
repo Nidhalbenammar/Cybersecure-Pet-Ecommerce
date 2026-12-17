@@ -8,3 +8,11 @@ import './stimulus_bootstrap.js';
 import './styles/app.css';
 
 console.log('This log comes from assets/app.js - welcome to AssetMapper! 🎉');
+
+const catalogFilterForm = document.querySelector('[data-catalog-filters]');
+
+if (catalogFilterForm instanceof HTMLFormElement) {
+    catalogFilterForm.querySelectorAll('select').forEach((select) => {
+        select.addEventListener('change', () => catalogFilterForm.requestSubmit());
+    });
+}

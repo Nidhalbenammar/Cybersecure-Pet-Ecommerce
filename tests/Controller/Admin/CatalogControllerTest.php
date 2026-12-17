@@ -122,4 +122,91 @@ final class CatalogControllerTest extends WebTestCase
         self::assertSame('smoke-test-new-category', $category->getSlug());
         self::assertFalse($category->isActive());
     }
+
+    public function testProductCatalogCanFilterByCategory(): void
+    {
+        $category = $this->entityManager->getRepository(Category::class)->find($this->categoryId);
+        self::assertInstanceOf(Category::class, $category);
+        $this->createCatalogProduct('Catalog Match', 'NPS-CATALOG-MATCH', '10.000', $category);
+        $this->createCatalogProduct('Catalog Other', 'NPS-CATALOG-OTHER', '12.000', $category);
+
+        $otherCategory = new Category();
+        $otherCategory->setName('Other Catalog Category');
+        $otherCategory->setSlug('other-catalog-category');
+        $otherCategory->setAnimalType('both');
+        $this->entityManager->persist($otherCategory);
+        $this->createCatalogProduct('Catalog Match Other Category', 'NPS-CATALOG-OTHER-CATEGORY', '15.000', $otherCategory);
+        $this->entityManager->flush();
+
+        $crawler = $this->client->request('GET', '/products?category='.$this->categoryId);
+
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('h2#catalog-category-'.$this->categoryId, 'Smoke Test Category');
+        $productNames = $crawler->filter('.product-card-title')->each(
+            static fn ($node): string => $node->text(),
+        );
+        self::assertSame(['Catalog Match', 'Catalog Other'], $productNames);
+    }
+
+    public function testAllCategoriesAndClearResetCatalogFilters(): void
+    {
+        $category = $this->entityManager->getRepository(Category::class)->find($this->categoryId);
+        self::assertInstanceOf(Category::class, $category);
+        $this->createCatalogProduct('Catalog One', 'NPS-CATALOG-ONE', '10.000', $category);
+
+        $otherCategory = new Category();
+        $otherCategory->setName('Other Catalog Category');
+        $otherCategory->setSlug('other-catalog-category');
+        $otherCategory->setAnimalType('both');
+        $this->entityManager->persist($otherCategory);
+        $this->createCatalogProduct('Catalog Two', 'NPS-CATALOG-TWO', '20.000', $otherCategory);
+        $this->entityManager->flush();
+
+        $crawler = $this->client->request('GET', '/products?category=&sort=price_asc');
+        self::assertResponseIsSuccessful();
+        self::assertSame('All categories', $crawler->filter('#catalog-category option[selected]')->text());
+        self::assertCount(2, $crawler->filter('.product-card-title'));
+
+        $crawler = $this->client->request('GET', '/products?category='.$this->categoryId.'&sort=price_desc');
+        self::assertResponseIsSuccessful();
+        $crawler = $this->client->click($crawler->selectLink('Clear')->link());
+
+        self::assertResponseIsSuccessful();
+        self::assertSame('All categories', $crawler->filter('#catalog-category option[selected]')->text());
+        self::assertSame('Default', $crawler->filter('#catalog-sort option[selected]')->text());
+        self::assertCount(2, $crawler->filter('.product-card-title'));
+    }
+
+    public function testProductCatalogCanSortByPriceInBothDirections(): void
+    {
+        $category = $this->entityManager->getRepository(Category::class)->find($this->categoryId);
+        self::assertInstanceOf(Category::class, $category);
+        $this->createCatalogProduct('Catalog Expensive', 'NPS-CATALOG-EXPENSIVE', '20.000', $category);
+        $this->createCatalogProduct('Catalog Cheap', 'NPS-CATALOG-CHEAP', '5.000', $category);
+        $this->entityManager->flush();
+
+        $crawler = $this->client->request('GET', '/products?sort=price_asc');
+        $ascendingNames = $crawler->filter('.product-card-title')->each(
+            static fn ($node): string => $node->text(),
+        );
+        self::assertSame(['Catalog Cheap', 'Catalog Expensive'], $ascendingNames);
+
+        $crawler = $this->client->request('GET', '/products?sort=price_desc');
+        $descendingNames = $crawler->filter('.product-card-title')->each(
+            static fn ($node): string => $node->text(),
+        );
+        self::assertSame(['Catalog Expensive', 'Catalog Cheap'], $descendingNames);
+    }
+
+    private function createCatalogProduct(string $name, string $sku, string $price, Category $category): void
+    {
+        $product = new Product();
+        $product->setName($name);
+        $product->setSlug(strtolower(str_replace(' ', '-', $name)));
+        $product->setSku($sku);
+        $product->setPrice($price);
+        $product->setCategory($category);
+
+        $this->entityManager->persist($product);
+    }
 }

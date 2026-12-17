@@ -41,6 +41,35 @@ class ProductRepository extends ServiceEntityRepository
             ->getResult();
     }
 
+    /**
+     * @return Product[]
+     */
+    public function findForCatalog(?int $categoryId, string $sortOrder): array
+    {
+        $queryBuilder = $this->createQueryBuilder('p')
+            ->innerJoin('p.category', 'c')
+            ->addSelect('c');
+
+        if ($categoryId !== null) {
+            $queryBuilder
+                ->andWhere('c.id = :categoryId')
+                ->setParameter('categoryId', $categoryId);
+        }
+
+        if ($sortOrder === 'price_asc') {
+            $queryBuilder->orderBy('p.price', 'ASC');
+        } elseif ($sortOrder === 'price_desc') {
+            $queryBuilder->orderBy('p.price', 'DESC');
+        } else {
+            $queryBuilder->orderBy('c.name', 'ASC');
+        }
+
+        return $queryBuilder
+            ->addOrderBy('p.name', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+
     public function countLowStock(int $threshold = 5): int
     {
         return (int) $this->createQueryBuilder('p')
