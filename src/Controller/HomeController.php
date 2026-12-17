@@ -17,6 +17,19 @@ final class HomeController extends AbstractController
         return $this->render('home/index.html.twig');
     }
 
+    #[Route('/products/{slug}', name: 'app_product_details', methods: ['GET'])]
+    public function productDetails(string $slug, ProductRepository $productRepository): Response
+    {
+        $product = $productRepository->findOneBy(['slug' => $slug]);
+        if ($product === null) {
+            throw $this->createNotFoundException('Product not found.');
+        }
+
+        return $this->render('home/product_details.html.twig', [
+            'product' => $product,
+        ]);
+    }
+
     #[Route('/products', name: 'app_products_catalog', methods: ['GET'])]
     public function products(
         Request $request,

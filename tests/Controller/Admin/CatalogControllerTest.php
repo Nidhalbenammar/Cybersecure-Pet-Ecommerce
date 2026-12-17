@@ -198,7 +198,31 @@ final class CatalogControllerTest extends WebTestCase
         self::assertSame(['Catalog Expensive', 'Catalog Cheap'], $descendingNames);
     }
 
-    private function createCatalogProduct(string $name, string $sku, string $price, Category $category): void
+    public function testProductDetailsPageShowsInformationAndPromoDiscount(): void
+    {
+        $category = $this->entityManager->getRepository(Category::class)->find($this->categoryId);
+        self::assertInstanceOf(Category::class, $category);
+        $product = $this->createCatalogProduct('Catalog Promo', 'NPS-CATALOG-PROMO', '15.000', $category);
+        $product->setShortDescription('A useful catalog promotion.');
+        $product->setDescription('Full product description.');
+        $product->setIsPromo(true);
+        $product->setDiscountPercent(25);
+        $product->setCompareAtPrice('20.000');
+        $product->setAnimalType('dog');
+        $this->entityManager->flush();
+
+        $crawler = $this->client->request('GET', '/products');
+        self::assertSelectorTextContains('.product-promo-badge', '-25%');
+        $crawler = $this->client->click($crawler->selectLink('View details')->link());
+
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('h1', 'Catalog Promo');
+        self::assertSelectorTextContains('.product-details-promo', '-25%');
+        self::assertSelectorTextContains('.product-details-description', 'Full product description.');
+        self::assertSelectorTextContains('.product-details-facts', 'Dogs');
+    }
+
+    private function createCatalogProduct(string $name, string $sku, string $price, Category $category): Product
     {
         $product = new Product();
         $product->setName($name);
@@ -208,5 +232,7 @@ final class CatalogControllerTest extends WebTestCase
         $product->setCategory($category);
 
         $this->entityManager->persist($product);
+
+        return $product;
     }
 }
