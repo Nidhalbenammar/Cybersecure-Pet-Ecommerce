@@ -1,0 +1,162 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Make a Donation{% endblock %}
+
+{% block body %}
+<div class="container py-5" style="max-width:750px;">
+
+    <div class="text-center mb-4">
+        <h1 style="font-family:Fredoka;color:#111;">Make a Donation 🐾</h1>
+        <p class="text-muted">Your generosity helps animals in need.</p>
+    </div>
+
+    {% for message in app.flashes('danger') %}
+        <div class="alert alert-danger">{{ message }}</div>
+    {% endfor %}
+
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success">{{ message }}</div>
+    {% endfor %}
+
+    <div class="card border-0 shadow p-4">
+        <form method="post" action="{{ path('donation_new') }}" enctype="multipart/form-data">
+
+            <input type="hidden" name="_token" value="{{ csrf_token('donation') }}">
+
+            <div class="mb-4">
+                <label class="form-label fw-bold">Donation type</label>
+                <select name="type" id="donationType" class="form-select" required>
+                    <option value="">Choose a type</option>
+                    <option value="money">Money 💰</option>
+                    <option value="accessories">Accessories 🧸</option>
+                    <option value="food">Animal food 🥫</option>
+                </select>
+            </div>
+
+            <!-- MONEY -->
+            <div id="moneyFields" class="donation-fields" hidden>
+                <h5 class="mb-3">Money donation</h5>
+                <label class="form-label">Amount (TND)</label>
+                <input type="number" name="amount" class="form-control"
+                       min="0.01" step="0.01">
+            </div>
+
+            <!-- ACCESSORIES -->
+            <div id="accessoryFields" class="donation-fields" hidden>
+                <h5 class="mb-3">Accessory information</h5>
+
+                <div class="mb-3">
+                    <label class="form-label">Accessory name</label>
+                    <input type="text" name="accessoryName" class="form-control">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Accessory photo</label>
+                    <input type="file" name="photo" class="form-control"
+                           accept="image/jpeg,image/png,image/webp">
+                    <small class="text-muted">JPG, PNG or WEBP — maximum 5 MB.</small>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Accessory condition</label>
+                    <select name="itemCondition" class="form-select">
+                        <option value="">Choose condition</option>
+                        <option value="new">New</option>
+                        <option value="very_good">Very good condition</option>
+                        <option value="good">Good condition</option>
+                        <option value="used">Used</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- FOOD -->
+            <div id="foodFields" class="donation-fields" hidden>
+                <h5 class="mb-3">Food information</h5>
+
+                <div class="mb-3">
+                    <label class="form-label">Food category</label>
+                    <select name="foodCategory" class="form-select">
+                        <option value="">Choose category</option>
+                        <option value="dry">Dry food</option>
+                        <option value="wet">Wet food</option>
+                        <option value="treats">Treats</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Animal concerned</label>
+                    <select name="animal" class="form-select">
+                        <option value="">Choose animal</option>
+                        <option value="dog">Dog</option>
+                        <option value="cat">Cat</option>
+                        <option value="bird">Bird</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Quantity</label>
+                        <input type="number" name="quantity" class="form-control"
+                               min="0.01" step="0.01">
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Unit</label>
+                        <select name="unit" class="form-select">
+                            <option value="">Choose unit</option>
+                            <option value="kg">Kilograms (kg)</option>
+                            <option value="g">Grams (g)</option>
+                            <option value="bags">Bags</option>
+                            <option value="cans">Cans</option>
+                            <option value="boxes">Boxes</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-3 mt-4">
+                <label class="form-label fw-bold">Description / Message</label>
+                <textarea name="message" class="form-control" rows="4"
+                          placeholder="Add more information about your donation..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-np w-100">
+                Submit my donation
+            </button>
+        </form>
+    </div>
+
+    <div class="text-center mt-3">
+        <a href="{{ path('donation_index') }}" style="color:#111;">
+            View my donations
+        </a>
+    </div>
+</div>
+
+<script>
+    const donationType = document.getElementById('donationType');
+
+    const fields = {
+        money: document.getElementById('moneyFields'),
+        accessories: document.getElementById('accessoryFields'),
+        food: document.getElementById('foodFields')
+    };
+
+    function updateDonationFields() {
+        Object.entries(fields).forEach(([type, element]) => {
+            const active = donationType.value === type;
+            element.hidden = !active;
+
+            element.querySelectorAll('input, select').forEach(input => {
+                input.required = active;
+            });
+        });
+    }
+
+    donationType.addEventListener('change', updateDonationFields);
+    updateDonationFields();
+</script>
+{% endblock %}

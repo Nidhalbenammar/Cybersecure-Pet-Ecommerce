@@ -1,0 +1,21 @@
+{{ form_start(form, {attr: {class: 'form-np', novalidate: 'novalidate'}}) }}
+    <div class="row g-3">
+        <div class="col-md-8">{{ form_row(form.name) }}</div>
+        <div class="col-md-4">{{ form_row(form.sku) }}</div>
+        <div class="col-md-6">{{ form_row(form.category) }}</div>
+        <div class="col-md-6">{{ form_row(form.animalType) }}</div>
+        <div class="col-12">{{ form_row(form.shortDescription) }}</div>
+        <div class="col-12">{{ form_row(form.description) }}</div>
+        <div class="col-md-4">{{ form_row(form.price) }}</div>
+        <div class="col-md-4">{{ form_row(form.compareAtPrice) }}</div>
+        <div class="col-md-4">{{ form_row(form.stock) }}</div>
+        <div class="col-md-4">{{ form_row(form.discountPercent) }}</div>
+        <div class="col-md-4 d-flex align-items-end">{{ form_row(form.isPromo) }}</div>
+        <div class="col-md-4 d-flex align-items-end">{{ form_row(form.isActive) }}</div>
+        <div class="col-12">{{ form_row(form.imageFile) }}</div>
+    </div>
+    <div class="mt-4 d-flex gap-2">
+        <button class="btn btn-np">{{ button_label|default('Save product') }}</button>
+        <a class="btn btn-outline-secondary rounded-pill" href="{{ path('app_product_index') }}">Cancel</a>
+    </div>
+{{ form_end(form) }}

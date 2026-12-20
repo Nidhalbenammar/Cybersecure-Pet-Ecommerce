@@ -1,0 +1,134 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}My Donations{% endblock %}
+
+{% block body %}
+
+<div class="container py-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="fw-bold">My Donations</h1>
+            <p class="text-muted">
+                View the history and status of your donations.
+            </p>
+        </div>
+
+        <a href="{{ path('donation_new') }}" class="btn btn-success">
+            <i class="bi bi-plus-circle"></i>
+            Make a Donation
+        </a>
+    </div>
+
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success">{{ message }}</div>
+    {% endfor %}
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+
+            {% if donations is empty %}
+
+                <div class="text-center py-5">
+                    <i class="bi bi-heart fs-1 text-muted"></i>
+                    <h4 class="mt-3">No donations yet</h4>
+                    <p class="text-muted">
+                        Your donation history will appear here.
+                    </p>
+
+                    <a href="{{ path('donation_new') }}" class="btn btn-success">
+                        Make your first donation
+                    </a>
+                </div>
+
+            {% else %}
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-light">
+                            <tr>
+                                <th>ID</th>
+                                <th>Donation type</th>
+                                <th>Details</th>
+                                <th>Message</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for donation in donations %}
+                                <tr>
+                                    <td>#{{ donation.id }}</td>
+
+                                    <td>
+                                        {% if donation.type == 'money' %}
+                                            Money
+                                        {% elseif donation.type == 'food' %}
+                                            Food
+                                        {% else %}
+                                            Accessories
+                                        {% endif %}
+                                    </td>
+
+                                    <td>
+                                        {% if donation.type == 'money' %}
+                                            {{ donation.amount }} TND
+
+                                        {% elseif donation.type == 'accessories' %}
+                                            {{ donation.accessoryName }}
+                                            <br>
+                                            Condition:
+                                            {{ donation.itemCondition|replace({'_': ' '})|capitalize }}
+
+                                            {% if donation.photoFilename %}
+                                                <br>
+                                                <a href="{{ asset('uploads/donations/' ~ donation.photoFilename) }}"
+                                                   target="_blank">
+                                                    View photo
+                                                </a>
+                                            {% endif %}
+
+                                        {% elseif donation.type == 'food' %}
+                                            Category: {{ donation.foodCategory|capitalize }}
+                                            <br>
+                                            Animal: {{ donation.animal|capitalize }}
+                                            <br>
+                                            Quantity: {{ donation.quantity }} {{ donation.unit }}
+                                        {% endif %}
+                                    </td>
+
+                                    <td>{{ donation.message ?: '-' }}</td>
+
+                                    <td>
+                                        {{ donation.createdAt|date('d/m/Y H:i') }}
+                                    </td>
+
+                                    <td>
+                                        {% if donation.status == 'pending' %}
+                                            <span class="badge bg-warning text-dark">Pending</span>
+                                        {% elseif donation.status in ['accepted', 'approved'] %}
+                                            <span class="badge bg-success">Approved</span>
+                                        {% elseif donation.status == 'completed' %}
+                                            <span class="badge bg-primary">Completed</span>
+                                        {% else %}
+                                            <span class="badge bg-danger">Rejected</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+
+                    </table>
+                </div>
+
+            {% endif %}
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

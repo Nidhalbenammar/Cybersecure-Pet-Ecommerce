@@ -1,0 +1,67 @@
+
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Adoption Request Details{% endblock %}
+{% block page_title %}Request Details{% endblock %}
+{% block page_subtitle %}Complete information about the adoption applicant{% endblock %}
+
+{% block top_actions %}
+    <a href="{{ path('admin_adoption_request_index') }}" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left"></i> Back to requests
+    </a>
+{% endblock %}
+
+{% block body %}
+<div class="row g-4">
+
+    <div class="col-lg-6">
+        <div class="card np-card h-100">
+            <div class="card-body p-4">
+                <h5 class="fw-bold mb-4">Applicant Information</h5>
+
+                <p><strong>Full name:</strong> {{ adoptionRequest.fullName }}</p>
+                <p><strong>Email:</strong> {{ adoptionRequest.email }}</p>
+                <p><strong>Phone:</strong> {{ adoptionRequest.phone }}</p>
+                <p><strong>Address:</strong> {{ adoptionRequest.address }}</p>
+                <p><strong>Housing type:</strong> {{ adoptionRequest.housingType }}</p>
+
+                <hr>
+
+                <h6 class="fw-bold">Previous pet experience</h6>
+                <p>{{ adoptionRequest.previousPetExperience ?: 'Not provided' }}</p>
+
+                <h6 class="fw-bold mt-3">Motivation</h6>
+                <p>{{ adoptionRequest.motivation ?: 'Not provided' }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card np-card h-100">
+            <div class="card-body p-4">
+                <h5 class="fw-bold mb-4">Animal Information</h5>
+
+                <p><strong>Name:</strong> {{ adoptionRequest.animal.name }}</p>
+                <p><strong>Species:</strong> {{ adoptionRequest.animal.species }}</p>
+                <p><strong>Breed:</strong> {{ adoptionRequest.animal.breed }}</p>
+                <p><strong>Age:</strong> {{ adoptionRequest.animal.age }}</p>
+                <p><strong>Gender:</strong> {{ adoptionRequest.animal.gender }}</p>
+                <p><strong>Health:</strong> {{ adoptionRequest.animal.healthStatus }}</p>
+
+                <hr>
+
+                <p>
+                    <strong>Request date:</strong>
+                    {{ adoptionRequest.createdAt|date('d/m/Y H:i') }}
+                </p>
+
+                <p>
+                    <strong>Status:</strong>
+                    {{ adoptionRequest.status|capitalize }}
+                </p>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

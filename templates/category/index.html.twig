@@ -1,0 +1,63 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Categories{% endblock %}
+{% block page_title %}Categories{% endblock %}
+{% block page_subtitle %}Organize food, accessories and more{% endblock %}
+
+{% block top_actions %}
+    <a class="btn btn-np" href="{{ path('app_category_new') }}"><i class="bi bi-plus-lg"></i> New category</a>
+{% endblock %}
+
+{% block body %}
+<div class="card np-card">
+    <div class="card-body">
+        {% if categories is empty %}
+            <div class="empty-state">
+                <p>Create your first category (dog food, cat toys, accessories...).</p>
+                <a class="btn btn-np" href="{{ path('app_category_new') }}">New category</a>
+            </div>
+        {% else %}
+            <div class="table-responsive">
+                <table class="table table-np">
+                    <thead>
+                    <tr>
+                        <th>Image</th>
+                        <th>Name</th>
+                        <th>For</th>
+                        <th>Products</th>
+                        <th>Status</th>
+                        <th></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for category in categories %}
+                        <tr>
+                            <td>
+                                <img class="thumb" src="{{ category.imageName ? asset('uploads/categories/' ~ category.imageName) : asset('images/placeholder.svg') }}" alt="{{ category.name }}">
+                            </td>
+                            <td>
+                                <div class="fw-bold">{{ category.name }}</div>
+                                <small class="text-muted">{{ category.slug }}</small>
+                            </td>
+                            <td><span class="badge badge-animal">{{ category.animalType }}</span></td>
+                            <td>{{ category.products|length }}</td>
+                            <td>
+                                {% if category.active %}
+                                    <span class="badge text-bg-success">Active</span>
+                                {% else %}
+                                    <span class="badge text-bg-secondary">Hidden</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-end">
+                                <a class="btn btn-sm btn-outline-dark" href="{{ path('app_category_show', {id: category.id}) }}">View</a>
+                                <a class="btn btn-sm btn-np-dark" href="{{ path('app_category_edit', {id: category.id}) }}">Edit</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

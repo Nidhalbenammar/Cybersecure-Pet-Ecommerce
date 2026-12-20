@@ -1,0 +1,39 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}{{ product.name }}{% endblock %}
+{% block page_title %}{{ product.name }}{% endblock %}
+{% block page_subtitle %}{{ product.sku }}{% endblock %}
+
+{% block top_actions %}
+    <a class="btn btn-np-dark" href="{{ path('app_product_edit', {id: product.id}) }}">Edit</a>
+{% endblock %}
+
+{% block body %}
+<div class="card np-card">
+    <div class="card-body p-4">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <img class="thumb-lg w-100" src="{{ product.imageName ? asset('uploads/products/' ~ product.imageName) : asset('images/placeholder.svg') }}" alt="{{ product.name }}">
+            </div>
+            <div class="col-md-8">
+                {% if product.promo %}
+                    <span class="badge badge-promo mb-2">-{{ product.discountPercent }}%</span>
+                {% endif %}
+                <p class="mb-1"><strong>Category:</strong> {{ product.category.name }}</p>
+                <p class="mb-1"><strong>For:</strong> {{ product.animalType }}</p>
+                <p class="mb-1">
+                    <strong>Price:</strong> {{ product.price }} DT
+                    {% if product.compareAtPrice %}<span class="price-old">{{ product.compareAtPrice }} DT</span>{% endif %}
+                </p>
+                <p class="mb-1"><strong>Stock:</strong> {{ product.stock }}</p>
+                <p class="mb-1"><strong>Status:</strong> {{ product.active ? 'Active' : 'Hidden' }}</p>
+                <p class="text-muted">{{ product.description }}</p>
+            </div>
+        </div>
+        <div class="mt-4">
+            {{ include('product/_delete_form.html.twig') }}
+            <a class="btn btn-outline-secondary rounded-pill ms-2" href="{{ path('app_product_index') }}">Back to list</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

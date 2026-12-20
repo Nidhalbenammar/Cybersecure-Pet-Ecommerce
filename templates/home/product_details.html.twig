@@ -1,0 +1,81 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block body %}
+{% set promoPercent = product.discountPercent %}
+{% if promoPercent is null and product.compareAtPrice and product.compareAtPrice > product.price %}
+    {% set promoPercent = ((product.compareAtPrice - product.price) / product.compareAtPrice * 100)|round %}
+{% endif %}
+
+<main class="container py-5">
+    <a class="catalog-back-link d-inline-flex align-items-center gap-2 mb-4" href="{{ path('app_products_catalog') }}">
+        <i class="bi bi-arrow-left" aria-hidden="true"></i> Back to products
+    </a>
+
+    <article class="product-details-card">
+        <div class="row g-0">
+            <div class="col-lg-6 product-details-media">
+                <img
+                    class="product-details-image"
+                    src="{{ product.imageName ? asset('uploads/products/' ~ product.imageName) : asset('images/placeholder.svg') }}"
+                    alt="{{ product.name }}"
+                >
+                {% if product.isPromo %}
+                    <span class="product-promo-badge product-details-promo">
+                        {{ promoPercent is not null ? '-' ~ promoPercent ~ '%' : 'Promotion' }}
+                    </span>
+                {% endif %}
+            </div>
+            <div class="col-lg-6">
+                <div class="product-details-content">
+                    <p class="product-card-category mb-3">{{ product.category.name }}</p>
+                    <h1 class="display-6 fw-bold mb-2">{{ product.name }}</h1>
+                    {% if product.shortDescription %}
+                        <p class="lead text-muted">{{ product.shortDescription }}</p>
+                    {% endif %}
+
+                    <div class="product-details-price my-4">
+                        {% if product.compareAtPrice %}
+                            <span class="product-old-price">{{ product.compareAtPrice|number_format(3, '.', ',') }} DT</span>
+                        {% endif %}
+                        <strong class="product-card-price d-block">{{ product.price|number_format(3, '.', ',') }} DT</strong>
+                    </div>
+
+                    <dl class="product-details-facts">
+                        <div>
+                            <dt>For</dt>
+                            <dd>
+                                {% if product.animalType == 'dog' %}Dogs
+                                {% elseif product.animalType == 'cat' %}Cats
+                                {% else %}Dogs &amp; Cats{% endif %}
+                            </dd>
+                        </div>
+                        <div>
+                            <dt>Availability</dt>
+                            <dd class="{{ product.stock > 0 ? 'is-available' : 'is-unavailable' }}">
+                                {{ product.stock > 0 ? 'In stock (' ~ product.stock ~ ')' : 'Out of stock' }}
+                            </dd>
+                        </div>
+                        <div>
+                            <dt>SKU</dt>
+                            <dd>{{ product.sku }}</dd>
+                        </div>
+                    </dl>
+
+                    <div class="product-details-description">
+                        <h2 class="h5 fw-bold">Product details</h2>
+                        {% if product.description %}
+                            <p class="text-muted mb-0">{{ product.description|nl2br }}</p>
+                        {% elseif product.shortDescription %}
+                            <p class="text-muted mb-0">{{ product.shortDescription }}</p>
+                        {% else %}
+                            <p class="text-muted mb-0">No additional description is available for this product.</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </article>
+</main>
+{% endblock %}

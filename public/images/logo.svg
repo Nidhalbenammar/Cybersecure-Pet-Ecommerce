@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 86" role="img" aria-label="NiyamaPetSafe">
+  <defs>
+    <linearGradient id="pawGlow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFD54A"/>
+      <stop offset="100%" stop-color="#F5A623"/>
+    </linearGradient>
+  </defs>
+  <circle cx="43" cy="43" r="38" fill="url(#pawGlow)"/>
+  <ellipse cx="28" cy="28" rx="8" ry="11" fill="#111" transform="rotate(-18 28 28)"/>
+  <ellipse cx="43" cy="22" rx="7.5" ry="10.5" fill="#111"/>
+  <ellipse cx="58" cy="28" rx="8" ry="11" fill="#111" transform="rotate(18 58 28)"/>
+  <ellipse cx="66" cy="42" rx="6.5" ry="9" fill="#111" transform="rotate(42 66 42)"/>
+  <path d="M27 52c0-10 8-16 16-16s16 6 16 16c0 11-7 20-16 20s-16-9-16-20z" fill="#111"/>
+  <text x="96" y="40" font-family="Fredoka, Nunito, Arial, sans-serif" font-size="34" font-weight="700" fill="#111">Niyama</text>
+  <text x="96" y="70" font-family="Nunito, Arial, sans-serif" font-size="18" font-weight="800" fill="#F5A623" letter-spacing="3">PETSAFE</text>
+</svg>

@@ -1,0 +1,30 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}{{ category.name }}{% endblock %}
+{% block page_title %}{{ category.name }}{% endblock %}
+{% block page_subtitle %}Category details{% endblock %}
+
+{% block top_actions %}
+    <a class="btn btn-np-dark" href="{{ path('app_category_edit', {id: category.id}) }}">Edit</a>
+{% endblock %}
+
+{% block body %}
+<div class="card np-card">
+    <div class="card-body p-4">
+        <div class="d-flex gap-4 flex-wrap">
+            <img class="thumb-lg" src="{{ category.imageName ? asset('uploads/categories/' ~ category.imageName) : asset('images/placeholder.svg') }}" alt="{{ category.name }}">
+            <div>
+                <p class="mb-1"><strong>Slug:</strong> {{ category.slug }}</p>
+                <p class="mb-1"><strong>For:</strong> {{ category.animalType }}</p>
+                <p class="mb-1"><strong>Status:</strong> {{ category.active ? 'Active' : 'Hidden' }}</p>
+                <p class="mb-1"><strong>Products:</strong> {{ category.products|length }}</p>
+                <p class="mb-0 text-muted">{{ category.description }}</p>
+            </div>
+        </div>
+        <div class="mt-4">
+            {{ include('category/_delete_form.html.twig') }}
+            <a class="btn btn-outline-secondary rounded-pill ms-2" href="{{ path('app_category_index') }}">Back to list</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

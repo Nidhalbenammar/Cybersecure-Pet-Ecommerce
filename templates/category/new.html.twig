@@ -1,0 +1,13 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}New category{% endblock %}
+{% block page_title %}New category{% endblock %}
+{% block page_subtitle %}Add a catalog section for dogs or cats{% endblock %}
+
+{% block body %}
+<div class="card np-card">
+    <div class="card-body p-4">
+        {{ include('category/_form.html.twig') }}
+    </div>
+</div>
+{% endblock %}

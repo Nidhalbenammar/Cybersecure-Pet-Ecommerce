@@ -1,0 +1,67 @@
+
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Add animal{% endblock %}
+{% block page_title %}Add a new animal{% endblock %}
+{% block page_subtitle %}Add an animal to the adoption program{% endblock %}
+
+{% block body %}
+<div class="card np-card">
+    <div class="card-body p-4">
+
+        {{ form_start(form, {'attr': {'enctype': 'multipart/form-data'}}) }}
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                {{ form_row(form.name) }}
+            </div>
+
+            <div class="col-md-6">
+                {{ form_row(form.species) }}
+            </div>
+
+            <div class="col-md-6">
+                {{ form_row(form.breed) }}
+            </div>
+
+            <div class="col-md-6">
+                {{ form_row(form.age) }}
+            </div>
+
+            <div class="col-md-6">
+                {{ form_row(form.gender) }}
+            </div>
+
+            <div class="col-md-6">
+                {{ form_row(form.healthStatus) }}
+            </div>
+
+            <div class="col-md-6">
+                {{ form_row(form.status) }}
+            </div>
+
+            <div class="col-md-6">
+                {{ form_row(form.imageFile) }}
+            </div>
+
+            <div class="col-12">
+                {{ form_row(form.description) }}
+            </div>
+        </div>
+
+        <div class="d-flex gap-2 mt-4">
+            <button type="submit" class="btn btn-np">
+                <i class="bi bi-check-lg"></i> Save animal
+            </button>
+
+            <a href="{{ path('admin_adoption_animal_index') }}"
+               class="btn btn-outline-secondary">
+                Cancel
+            </a>
+        </div>
+
+        {{ form_end(form) }}
+
+    </div>
+</div>
+{% endblock %}
