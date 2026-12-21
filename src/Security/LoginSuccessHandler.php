@@ -18,6 +18,14 @@ class LoginSuccessHandler implements AuthenticationSuccessHandlerInterface
         Request $request,
         TokenInterface $token
     ): RedirectResponse {
+        $session = $request->getSession();
+        $targetPath = $session->get('_security.main.target_path');
+
+        if (is_string($targetPath) && $targetPath !== '') {
+            $session->remove('_security.main.target_path');
+            return new RedirectResponse($targetPath);
+        }
+
         if (in_array('ROLE_ADMIN', $token->getRoleNames(), true)) {
             return new RedirectResponse(
                 $this->urlGenerator->generate('app_admin_dashboard')

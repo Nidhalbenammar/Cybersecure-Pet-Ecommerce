@@ -33,6 +33,8 @@ final class AdoptionController extends AbstractController
         Request $request,
         EntityManagerInterface $entityManager
     ): Response {
+        $this->denyAccessUnlessGranted('ROLE_USER');
+
         if ($animal->getStatus() !== 'available') {
             throw $this->createNotFoundException('This animal is not available.');
         }
