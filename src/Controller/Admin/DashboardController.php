@@ -4,6 +4,7 @@ namespace App\Controller\Admin;
 
 use App\Entity\User;
 use App\Entity\Donation;
+use App\Entity\Order;
 use App\Repository\CategoryRepository;
 use App\Repository\ProductRepository;
 use App\Repository\AdoptionAnimalRepository;
@@ -29,6 +30,45 @@ final class DashboardController extends AbstractController
 
         $userRepository = $entityManager->getRepository(User::class);
         $donationRepository = $entityManager->getRepository(Donation::class);
+        $orderRepository = $entityManager->getRepository(Order::class);
+
+        $products = $productRepository->findAllWithCategory();
+        $orders = $orderRepository->findBy([], ['createdAt' => 'ASC']);
+
+        $categoryLabels = [];
+        $categoryCounts = [];
+        foreach ($categoryRepository->findAllOrdered() as $category) {
+            $categoryLabels[] = $category->getName();
+            $categoryCounts[] = count($category->getProducts());
+        }
+
+        $stockLabels = [];
+        $stockCounts = [];
+        foreach ($products as $product) {
+            $stockLabels[] = $product->getName();
+            $stockCounts[] = $product->getStock();
+        }
+
+        $orderStatusCounts = [
+            'pending' => 0,
+            'confirmed' => 0,
+            'cancelled' => 0,
+        ];
+        $orderMonthlyCounts = [];
+        $orderMonthlyLabels = [];
+        foreach ($orders as $order) {
+            $status = $order->getStatus();
+            if (isset($orderStatusCounts[$status])) {
+                $orderStatusCounts[$status]++;
+            }
+
+            $month = $order->getCreatedAt()->format('M Y');
+            if (!isset($orderMonthlyCounts[$month])) {
+                $orderMonthlyCounts[$month] = 0;
+                $orderMonthlyLabels[] = $month;
+            }
+            $orderMonthlyCounts[$month]++;
+        }
 
         return $this->render('admin/dashboard/index.html.twig', [
 
@@ -53,6 +93,15 @@ final class DashboardController extends AbstractController
             'donationCount' => $donationRepository->count([]),
             'pendingDonations' => $donationRepository->count(['status' => 'pending']),
             'approvedDonations' => $donationRepository->count(['status' => 'approved']),
+            'orderCount' => count($orders),
+            'categoryChartLabels' => $categoryLabels,
+            'categoryChartCounts' => $categoryCounts,
+            'stockChartLabels' => $stockLabels,
+            'stockChartCounts' => $stockCounts,
+            'orderStatusLabels' => array_keys($orderStatusCounts),
+            'orderStatusCounts' => array_values($orderStatusCounts),
+            'orderMonthlyLabels' => $orderMonthlyLabels,
+            'orderMonthlyCounts' => array_values($orderMonthlyCounts),
         ]);
     }
 }
