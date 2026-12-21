@@ -1,4 +1,4 @@
-:root {
+﻿:root {
     --np-black: #111111;
     --np-yellow: #f5a623;
     --np-yellow-soft: #ffd54a;
@@ -341,7 +341,6 @@ body {
     .hero-pets-image {
         max-height: 360px;
     }
-
     .product-details-media,
     .product-details-image {
         min-height: 280px;

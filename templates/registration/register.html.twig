@@ -1,0 +1,173 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription | Niyama PetSafe{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('styles/auth.css') }}">
+{% endblock %}
+
+{% block body %}
+
+<div class="auth-page">
+    <div class="auth-card">
+
+        <section class="auth-visual">
+            <div class="auth-brand">
+                🐾 Niyama <span>PETSAFE</span>
+            </div>
+
+            <div class="auth-visual-content">
+                <span class="eyebrow">Join our community</span>
+                <h2>Be part of something wonderful.</h2>
+                <p>
+                    Rejoignez une communauté qui aime et protège
+                    les animaux. Créez votre compte et participez
+                    à une belle aventure.
+                </p>
+            </div>
+
+            <div class="auth-visual-footer">
+                © {{ "now"|date("Y") }} Niyama PetSafe
+            </div>
+        </section>
+
+        <section class="auth-form-section">
+            <div class="auth-eyebrow">Bienvenue dans la communauté</div>
+            <h1 class="auth-title">Créer un compte</h1>
+            <p class="auth-subtitle">
+                Quelques informations pour nous rejoindre.
+            </p>
+
+            <form method="post">
+                <input
+                    type="hidden"
+                    name="_token"
+                    value="{{ csrf_token('register') }}"
+                >
+
+                <div>
+                    <label class="auth-label" for="fullName">
+                        Nom complet
+                    </label>
+
+                    <div class="auth-input-wrapper">
+                        <i class="bi bi-person auth-input-icon"></i>
+                        <input
+                            id="fullName"
+                            type="text"
+                            name="fullName"
+                            class="auth-input"
+                            placeholder="Votre nom complet"
+                            maxlength="100"
+                            autocomplete="name"
+                            value="{{ app.request.request.get('fullName') }}"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div>
+                    <label class="auth-label" for="register-email">
+                        Adresse email
+                    </label>
+
+                    <div class="auth-input-wrapper">
+                        <i class="bi bi-envelope auth-input-icon"></i>
+                        <input
+                            id="register-email"
+                            type="email"
+                            name="email"
+                            class="auth-input"
+                            placeholder="exemple@email.com"
+                            autocomplete="email"
+                            value="{{ app.request.request.get('email') }}"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div>
+                    <label class="auth-label" for="register-password">
+                        Mot de passe
+                    </label>
+
+                    <div class="auth-input-wrapper">
+                        <i class="bi bi-lock auth-input-icon"></i>
+                        <input
+                            id="register-password"
+                            type="password"
+                            name="password"
+                            class="auth-input"
+                            placeholder="Minimum 8 caractères"
+                            minlength="8"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="auth-toggle"
+                            onclick="toggleAuthPassword('register-password', this)"
+                        >
+                            Afficher
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="auth-label" for="confirmPassword">
+                        Confirmer le mot de passe
+                    </label>
+
+                    <div class="auth-input-wrapper">
+                        <i class="bi bi-shield-lock auth-input-icon"></i>
+                        <input
+                            id="confirmPassword"
+                            type="password"
+                            name="confirmPassword"
+                            class="auth-input"
+                            placeholder="Confirmez votre mot de passe"
+                            minlength="8"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="auth-toggle"
+                            onclick="toggleAuthPassword('confirmPassword', this)"
+                        >
+                            Afficher
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="auth-submit">
+                    Créer mon compte
+                    <i class="bi bi-arrow-right ms-2"></i>
+                </button>
+            </form>
+
+            <div class="auth-divider">REJOIGNEZ NIYAMA PETSAFE</div>
+
+            <p class="auth-switch">
+                Déjà inscrit ?
+                <a href="{{ path('app_login') }}">Se connecter</a>
+            </p>
+        </section>
+
+    </div>
+</div>
+
+<script>
+    function toggleAuthPassword(id, button) {
+        const field = document.getElementById(id);
+        const visible = field.type === 'password';
+
+        field.type = visible ? 'text' : 'password';
+        button.textContent = visible ? 'Masquer' : 'Afficher';
+    }
+</script>
+
+{% endblock %}

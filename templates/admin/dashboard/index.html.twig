@@ -1,14 +1,25 @@
+﻿
 {% extends 'admin/base.html.twig' %}
 
 {% block title %}Dashboard{% endblock %}
 {% block page_title %}Dashboard{% endblock %}
-{% block page_subtitle %}Overview of categories, products and promotions{% endblock %}
+{% block page_subtitle %}Overview of all NiyamaPetSafe activities{% endblock %}
 
 {% block top_actions %}
-    <a class="btn btn-np" href="{{ path('app_product_new') }}"><i class="bi bi-plus-lg"></i> New product</a>
+    <a class="btn btn-np" href="{{ path('app_product_new') }}">
+        <i class="bi bi-plus-lg"></i> New product
+    </a>
 {% endblock %}
 
 {% block body %}
+
+{# STORE OVERVIEW #}
+<div class="mb-3">
+    <h2 class="h5 fw-bold">
+        <i class="bi bi-shop"></i> Store Overview
+    </h2>
+</div>
+
 <div class="row g-3 mb-4">
     <div class="col-md-3">
         <div class="stat-card stat-black p-4">
@@ -16,18 +27,21 @@
             <div class="stat-value">{{ productCount }}</div>
         </div>
     </div>
+
     <div class="col-md-3">
         <div class="stat-card stat-yellow p-4">
             <div class="stat-label">Categories</div>
             <div class="stat-value">{{ categoryCount }}</div>
         </div>
     </div>
+
     <div class="col-md-3">
         <div class="stat-card stat-dark p-4">
             <div class="stat-label">Promotions</div>
             <div class="stat-value">{{ promoCount }}</div>
         </div>
     </div>
+
     <div class="col-md-3">
         <div class="stat-card stat-soft p-4">
             <div class="stat-label">Low stock</div>
@@ -36,12 +50,15 @@
     </div>
 </div>
 
+{# ADOPTION OVERVIEW #}
 <div class="mb-3 mt-4">
     <h2 class="h5 fw-bold">
         <i class="bi bi-heart-fill text-success"></i>
         Adoption Overview
     </h2>
-    <p class="text-muted small mb-0">Overview of animals and adoption applications</p>
+    <p class="text-muted small mb-0">
+        Overview of animals and adoption applications
+    </p>
 </div>
 
 <div class="row g-3 mb-4">
@@ -74,19 +91,66 @@
     </div>
 </div>
 
+{# USERS AND DONATIONS OVERVIEW #}
+<div class="mb-3 mt-4">
+    <h2 class="h5 fw-bold">
+        <i class="bi bi-people-fill text-primary"></i>
+        Users & Donations Overview
+    </h2>
+    <p class="text-muted small mb-0">
+        Overview of registered users and donations
+    </p>
+</div>
 
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="stat-card stat-black p-4">
+            <div class="stat-label">Total Users</div>
+            <div class="stat-value">{{ userCount }}</div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="stat-card stat-yellow p-4">
+            <div class="stat-label">Total Donations</div>
+            <div class="stat-value">{{ donationCount }}</div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="stat-card stat-dark p-4">
+            <div class="stat-label">Pending Donations</div>
+            <div class="stat-value">{{ pendingDonations }}</div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="stat-card stat-soft p-4">
+            <div class="stat-label">Approved Donations</div>
+            <div class="stat-value">{{ approvedDonations }}</div>
+        </div>
+    </div>
+</div>
+
+{# LATEST PRODUCTS AND CATEGORIES #}
 <div class="row g-4">
+
     <div class="col-lg-8">
         <div class="card np-card">
             <div class="card-body">
+
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <h2 class="h5 mb-0 fw-bold">Latest products</h2>
-                    <a href="{{ path('app_product_index') }}" class="small fw-bold text-dark">View all</a>
+                    <a href="{{ path('app_product_index') }}"
+                       class="small fw-bold text-dark">View all</a>
                 </div>
+
                 {% if latestProducts is empty %}
                     <div class="empty-state">
                         <p>No products yet. Start by creating a category, then add your first product.</p>
-                        <a class="btn btn-np" href="{{ path('app_product_new') }}">Add a product</a>
+                        <a class="btn btn-np" href="{{ path('app_product_new') }}">
+                            Add a product
+                        </a>
                     </div>
                 {% else %}
                     <div class="table-responsive">
@@ -99,25 +163,35 @@
                                 <th>Stock</th>
                             </tr>
                             </thead>
+
                             <tbody>
                             {% for product in latestProducts %}
                                 <tr>
                                     <td>
                                         <div class="d-flex align-items-center gap-2">
-                                            <img class="thumb" src="{{ product.imageName ? asset('uploads/products/' ~ product.imageName) : asset('images/placeholder.svg') }}" alt="">
+                                            <img class="thumb"
+                                                 src="{{ product.imageName ? asset('uploads/products/' ~ product.imageName) : asset('images/placeholder.svg') }}"
+                                                 alt="">
+
                                             <div>
                                                 <div class="fw-bold">{{ product.name }}</div>
                                                 <small class="text-muted">{{ product.sku }}</small>
                                             </div>
                                         </div>
                                     </td>
+
                                     <td>{{ product.category.name }}</td>
+
                                     <td>
                                         <span class="price-now">{{ product.price }} DT</span>
+
                                         {% if product.compareAtPrice %}
-                                            <span class="price-old">{{ product.compareAtPrice }} DT</span>
+                                            <span class="price-old">
+                                                {{ product.compareAtPrice }} DT
+                                            </span>
                                         {% endif %}
                                     </td>
+
                                     <td>{{ product.stock }}</td>
                                 </tr>
                             {% endfor %}
@@ -125,16 +199,21 @@
                         </table>
                     </div>
                 {% endif %}
+
             </div>
         </div>
     </div>
+
     <div class="col-lg-4">
         <div class="card np-card">
             <div class="card-body">
+
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <h2 class="h5 mb-0 fw-bold">Categories</h2>
-                    <a href="{{ path('app_category_new') }}" class="small fw-bold text-dark">Add</a>
+                    <a href="{{ path('app_category_new') }}"
+                       class="small fw-bold text-dark">Add</a>
                 </div>
+
                 {% if categories is empty %}
                     <p class="text-muted mb-0">No categories yet.</p>
                 {% else %}
@@ -142,13 +221,18 @@
                         {% for category in categories %}
                             <li class="list-group-item d-flex justify-content-between align-items-center px-0">
                                 <span class="fw-bold">{{ category.name }}</span>
-                                <span class="badge rounded-pill text-bg-light">{{ category.products|length }}</span>
+                                <span class="badge rounded-pill text-bg-light">
+                                    {{ category.products|length }}
+                                </span>
                             </li>
                         {% endfor %}
                     </ul>
                 {% endif %}
+
             </div>
         </div>
     </div>
+
 </div>
+
 {% endblock %}

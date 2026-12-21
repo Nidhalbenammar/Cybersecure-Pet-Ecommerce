@@ -1,0 +1,131 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion | Niyama PetSafe{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('styles/auth.css') }}">
+{% endblock %}
+
+{% block body %}
+
+<div class="auth-page">
+    <div class="auth-card">
+
+        <section class="auth-visual">
+            <div class="auth-brand">
+                🐾 Niyama <span>PETSAFE</span>
+            </div>
+
+            <div class="auth-visual-content">
+                <span class="eyebrow">Welcome back</span>
+                <h2>Because every pet deserves love.</h2>
+                <p>
+                    Retrouvez votre communauté et continuez
+                    à découvrir nos produits et nos actions
+                    pour le bien-être des animaux.
+                </p>
+            </div>
+
+            <div class="auth-visual-footer">
+                © {{ "now"|date("Y") }} Niyama PetSafe
+            </div>
+        </section>
+
+        <section class="auth-form-section">
+            <div class="auth-eyebrow">Ravi de vous revoir</div>
+            <h1 class="auth-title">Connexion</h1>
+            <p class="auth-subtitle">
+                Connectez-vous pour accéder à votre espace.
+            </p>
+
+            {% if error %}
+                <div class="alert alert-danger auth-alert">
+                    <i class="bi bi-exclamation-circle me-2"></i>
+                    Email ou mot de passe incorrect.
+                </div>
+            {% endif %}
+
+            <form method="post">
+                <input
+                    type="hidden"
+                    name="_csrf_token"
+                    value="{{ csrf_token('authenticate') }}"
+                >
+
+                <div>
+                    <label class="auth-label" for="login-email">
+                        Adresse email
+                    </label>
+
+                    <div class="auth-input-wrapper">
+                        <i class="bi bi-envelope auth-input-icon"></i>
+                        <input
+                            id="login-email"
+                            type="email"
+                            name="_username"
+                            class="auth-input"
+                            placeholder="exemple@email.com"
+                            value="{{ last_username }}"
+                            autocomplete="email"
+                            required
+                            autofocus
+                        >
+                    </div>
+                </div>
+
+                <div>
+                    <label class="auth-label" for="login-password">
+                        Mot de passe
+                    </label>
+
+                    <div class="auth-input-wrapper">
+                        <i class="bi bi-lock auth-input-icon"></i>
+                        <input
+                            id="login-password"
+                            type="password"
+                            name="_password"
+                            class="auth-input"
+                            placeholder="Votre mot de passe"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="auth-toggle"
+                            onclick="toggleAuthPassword('login-password', this)"
+                        >
+                            Afficher
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="auth-submit">
+                    Se connecter
+                    <i class="bi bi-arrow-right ms-2"></i>
+                </button>
+            </form>
+
+            <div class="auth-divider">BIENVENUE CHEZ NIYAMA</div>
+
+            <p class="auth-switch">
+                Pas encore de compte ?
+                <a href="{{ path('app_register') }}">Créer un compte</a>
+            </p>
+        </section>
+
+    </div>
+</div>
+
+<script>
+    function toggleAuthPassword(id, button) {
+        const field = document.getElementById(id);
+        const visible = field.type === 'password';
+
+        field.type = visible ? 'text' : 'password';
+        button.textContent = visible ? 'Masquer' : 'Afficher';
+    }
+</script>
+
+{% endblock %}
