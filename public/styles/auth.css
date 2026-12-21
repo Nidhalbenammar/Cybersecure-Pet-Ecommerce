@@ -207,6 +207,38 @@
     background: #e9e9e9;
 }
 
+.password-rules {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.35rem 0.75rem;
+    margin-top: -0.45rem;
+    margin-bottom: 0.8rem;
+}
+
+.password-rule {
+    color: #777;
+    transition: color 160ms ease;
+}
+
+.password-rule::before {
+    content: "•";
+    margin-right: 0.35rem;
+    color: #999;
+}
+
+.password-rule.is-valid {
+    color: #237a45;
+}
+
+.password-rule.is-valid::before {
+    content: "✓";
+    color: #237a45;
+}
+
+.password-rule.is-invalid {
+    color: #777;
+}
+
 .auth-switch {
     text-align: center;
     color: var(--auth-muted);

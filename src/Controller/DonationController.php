@@ -43,7 +43,6 @@ class DonationController extends AbstractController
             $type = $request->request->get('type');
 
             if (!in_array($type, ['money', 'food', 'accessories'], true)) {
-                $this->addFlash('danger', 'Please choose a valid donation type.');
                 return $this->redirectToRoute('donation_new');
             }
 
@@ -56,7 +55,6 @@ class DonationController extends AbstractController
                 $amount = $request->request->get('amount');
 
                 if (!is_numeric($amount) || (float) $amount <= 0) {
-                    $this->addFlash('danger', 'Please enter a valid amount.');
                     return $this->redirectToRoute('donation_new');
                 }
 
@@ -69,13 +67,11 @@ class DonationController extends AbstractController
                 $photo = $request->files->get('photo');
 
                 if ($name === '' || !in_array($condition, ['new', 'very_good', 'good', 'used'], true) || !$photo) {
-                    $this->addFlash('danger', 'Please complete all accessory fields and upload a photo.');
                     return $this->redirectToRoute('donation_new');
                 }
 
                 if (!in_array($photo->getMimeType(), ['image/jpeg', 'image/png', 'image/webp'], true)
                     || $photo->getSize() > 5 * 1024 * 1024) {
-                    $this->addFlash('danger', 'Photo must be JPG, PNG or WEBP and maximum 5 MB.');
                     return $this->redirectToRoute('donation_new');
                 }
 
@@ -86,7 +82,6 @@ class DonationController extends AbstractController
                 try {
                     $photo->move($this->getParameter('kernel.project_dir') . '/public/uploads/donations', $newFilename);
                 } catch (FileException) {
-                    $this->addFlash('danger', 'Unable to upload the photo.');
                     return $this->redirectToRoute('donation_new');
                 }
 
@@ -105,7 +100,6 @@ class DonationController extends AbstractController
                     || !in_array($animal, ['dog', 'cat', 'bird', 'other'], true)
                     || !is_numeric($quantity) || (float) $quantity <= 0
                     || !in_array($unit, ['kg', 'g', 'bags', 'cans', 'boxes'], true)) {
-                    $this->addFlash('danger', 'Please complete all food donation fields correctly.');
                     return $this->redirectToRoute('donation_new');
                 }
 
@@ -117,8 +111,6 @@ class DonationController extends AbstractController
 
             $entityManager->persist($donation);
             $entityManager->flush();
-
-            $this->addFlash('success', 'Your donation has been submitted successfully.');
 
             return $this->redirectToRoute('donation_index');
         }

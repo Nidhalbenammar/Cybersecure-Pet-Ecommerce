@@ -39,7 +39,14 @@
                 Quelques informations pour nous rejoindre.
             </p>
 
-            <form method="post">
+            {% for message in app.flashes('danger') %}
+                <div class="alert alert-danger auth-alert">
+                    <i class="bi bi-exclamation-circle me-2"></i>
+                    {{ message }}
+                </div>
+            {% endfor %}
+
+            <form method="post" action="{{ path('app_register') }}" data-turbo="false">
                 <input
                     type="hidden"
                     name="_token"
@@ -99,9 +106,11 @@
                             type="password"
                             name="password"
                             class="auth-input"
-                            placeholder="Minimum 8 caractères"
+                            placeholder="Ex: Strong#2026"
                             minlength="8"
+                            pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}"
                             autocomplete="new-password"
+                            aria-describedby="password-rules"
                             required
                         >
 
@@ -112,6 +121,13 @@
                         >
                             Afficher
                         </button>
+                    </div>
+                    <div id="password-rules" class="password-rules mt-2">
+                        <small id="rule-length" class="password-rule">At least 8 characters</small>
+                        <small id="rule-upper" class="password-rule">One uppercase letter</small>
+                        <small id="rule-lower" class="password-rule">One lowercase letter</small>
+                        <small id="rule-number" class="password-rule">One number</small>
+                        <small id="rule-symbol" class="password-rule">One symbol</small>
                     </div>
                 </div>
 
@@ -168,6 +184,43 @@
         field.type = visible ? 'text' : 'password';
         button.textContent = visible ? 'Masquer' : 'Afficher';
     }
+
+    const passwordField = document.getElementById('register-password');
+    const confirmField = document.getElementById('confirmPassword');
+
+    function setRuleState(id, valid) {
+        const rule = document.getElementById(id);
+        if (!rule) return;
+        rule.classList.toggle('is-valid', valid);
+        rule.classList.toggle('is-invalid', !valid);
+    }
+
+    function validatePasswordRules() {
+        const password = passwordField.value;
+        setRuleState('rule-length', password.length >= 8);
+        setRuleState('rule-upper', /[A-Z]/.test(password));
+        setRuleState('rule-lower', /[a-z]/.test(password));
+        setRuleState('rule-number', /\d/.test(password));
+        setRuleState('rule-symbol', /[^A-Za-z0-9]/.test(password));
+
+        const allValid = password.length >= 8
+            && /[A-Z]/.test(password)
+            && /[a-z]/.test(password)
+            && /\d/.test(password)
+            && /[^A-Za-z0-9]/.test(password);
+
+        passwordField.setCustomValidity(allValid ? '' : 'Password does not meet the required rules.');
+        validatePasswordConfirmation();
+    }
+
+    function validatePasswordConfirmation() {
+        const matches = confirmField.value === '' || confirmField.value === passwordField.value;
+        confirmField.setCustomValidity(matches ? '' : 'Passwords do not match.');
+    }
+
+    passwordField.addEventListener('input', validatePasswordRules);
+    confirmField.addEventListener('input', validatePasswordConfirmation);
+    validatePasswordRules();
 </script>
 
 {% endblock %}
