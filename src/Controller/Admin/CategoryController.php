@@ -8,7 +8,6 @@ use App\Repository\CategoryRepository;
 use App\Service\FileUploader;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -37,10 +36,8 @@ final class CategoryController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $oldImageName = $this->handleImage($form, $category);
             $entityManager->persist($category);
             $entityManager->flush();
-            $this->fileUploader->remove($oldImageName, 'categories');
 
             $this->addFlash('success', 'Category created successfully.');
 
@@ -68,9 +65,7 @@ final class CategoryController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $oldImageName = $this->handleImage($form, $category);
             $entityManager->flush();
-            $this->fileUploader->remove($oldImageName, 'categories');
 
             $this->addFlash('success', 'Category updated successfully.');
 
@@ -103,16 +98,4 @@ final class CategoryController extends AbstractController
         return $this->redirectToRoute('app_category_index', [], Response::HTTP_SEE_OTHER);
     }
 
-    private function handleImage(FormInterface $form, Category $category): ?string
-    {
-        $imageFile = $form->get('imageFile')->getData();
-        if (!$imageFile) {
-            return null;
-        }
-
-        $oldImageName = $category->getImageName();
-        $category->setImageName($this->fileUploader->upload($imageFile, 'categories'));
-
-        return $oldImageName;
-    }
 }

@@ -31,6 +31,8 @@ class Category
     private ?string $slug = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Assert\NotBlank]
+    #[Assert\Length(max: 500)]
     private ?string $description = null;
 
     #[ORM\Column(length: 20)]

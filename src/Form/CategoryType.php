@@ -6,16 +6,13 @@ use App\Entity\Category;
 use App\Repository\CategoryRepository;
 use App\Service\SlugGenerator;
 use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
-use Symfony\Component\Form\Extension\Core\Type\FileType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormEvent;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormEvents;
 use Symfony\Component\OptionsResolver\OptionsResolver;
-use Symfony\Component\Validator\Constraints\File;
 
 class CategoryType extends AbstractType
 {
@@ -30,10 +27,12 @@ class CategoryType extends AbstractType
         $builder
             ->add('name', TextType::class, [
                 'label' => 'Category name',
+                'required' => true,
                 'attr' => ['placeholder' => 'e.g. Dog food, Cat accessories'],
             ])
             ->add('animalType', ChoiceType::class, [
                 'label' => 'For',
+                'required' => true,
                 'choices' => [
                     'Dogs' => 'dog',
                     'Cats' => 'cat',
@@ -42,24 +41,8 @@ class CategoryType extends AbstractType
             ])
             ->add('description', TextareaType::class, [
                 'label' => 'Description',
-                'required' => false,
+                'required' => true,
                 'attr' => ['rows' => 4, 'placeholder' => 'Short description shown in the catalog'],
-            ])
-            ->add('imageFile', FileType::class, [
-                'label' => 'Category image',
-                'mapped' => false,
-                'required' => false,
-                'constraints' => [
-                    new File(
-                        maxSize: '3M',
-                        mimeTypes: ['image/jpeg', 'image/png', 'image/webp'],
-                        mimeTypesMessage: 'Please upload a JPG, PNG or WebP image.',
-                    ),
-                ],
-            ])
-            ->add('isActive', CheckboxType::class, [
-                'label' => 'Visible on the store',
-                'required' => false,
             ])
         ;
 

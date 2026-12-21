@@ -1,4 +1,6 @@
-<form method="post" action="{{ path('app_category_delete', {id: category.id}) }}" onsubmit="return confirm('Delete this category?');" class="d-inline">
+<form method="post"
+      action="{{ path('app_category_delete', {id: category.id}) }}"
+      class="d-inline category-delete-form">
     <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ category.id) }}">
-    <button class="btn btn-outline-danger rounded-pill">Delete</button>
+    <button type="submit" class="btn btn-outline-danger rounded-pill" data-category-name="{{ category.name }}">Delete</button>
 </form>

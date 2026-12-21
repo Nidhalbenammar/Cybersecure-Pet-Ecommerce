@@ -51,6 +51,7 @@
                             <td class="text-end">
                                 <a class="btn btn-sm btn-outline-dark" href="{{ path('app_category_show', {id: category.id}) }}">View</a>
                                 <a class="btn btn-sm btn-np-dark" href="{{ path('app_category_edit', {id: category.id}) }}">Edit</a>
+                                {{ include('category/_delete_form.html.twig') }}
                             </td>
                         </tr>
                     {% endfor %}
