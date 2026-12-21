@@ -19,11 +19,25 @@ class LoginSuccessHandler implements AuthenticationSuccessHandlerInterface
         TokenInterface $token
     ): RedirectResponse {
         $session = $request->getSession();
-        $targetPath = $session->get('_security.main.target_path');
+        $targetPath = $request->request->get('_target_path');
 
-        if (is_string($targetPath) && $targetPath !== '') {
+        if (!is_string($targetPath) || $targetPath === '') {
+            $targetPath = $session->get('_security.main.target_path');
+        }
+
+        if (is_string($targetPath) && str_starts_with($targetPath, '/') && !str_starts_with($targetPath, '//')) {
             $session->remove('_security.main.target_path');
-            return new RedirectResponse($targetPath);
+            $blockedTargets = ['/login', '/cart/add/', '/cart/update/', '/cart/remove/', '/cart/confirm'];
+            $isBlocked = false;
+            foreach ($blockedTargets as $blockedTarget) {
+                if (str_starts_with($targetPath, $blockedTarget)) {
+                    $isBlocked = true;
+                    break;
+                }
+            }
+            if (!$isBlocked) {
+                return new RedirectResponse($targetPath);
+            }
         }
 
         if (in_array('ROLE_ADMIN', $token->getRoleNames(), true)) {

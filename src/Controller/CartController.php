@@ -64,6 +64,10 @@ final class CartController extends AbstractController
         $session->set('cart', $cart);
 
         $this->addFlash('success', 'Product added to your cart.');
+        $redirectTo = $request->request->getString('redirectTo');
+        if (str_starts_with($redirectTo, '/') && !str_starts_with($redirectTo, '//')) {
+            return new Response('', 303, ['Location' => $redirectTo]);
+        }
         return $this->redirectToRoute('cart_index');
     }
 

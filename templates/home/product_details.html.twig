@@ -75,13 +75,20 @@
                     </div>
 
                     {% if product.stock > 0 %}
-                        <form method="post" action="{{ path('cart_add', {id: product.id}) }}" class="d-flex gap-2 mt-4">
-                            <input type="hidden" name="_token" value="{{ csrf_token('cart_add_' ~ product.id) }}">
-                            <input class="form-control" type="number" name="quantity" value="1" min="1" max="{{ product.stock }}" aria-label="Quantity" style="max-width: 100px;">
-                            <button class="btn btn-np flex-grow-1" type="submit">
-                                <i class="bi bi-cart-plus"></i> Add to cart
-                            </button>
-                        </form>
+                        {% if app.user %}
+                            <form method="post" action="{{ path('cart_add', {id: product.id}) }}" class="d-flex gap-2 mt-4">
+                                <input type="hidden" name="_token" value="{{ csrf_token('cart_add_' ~ product.id) }}">
+                                <input type="hidden" name="redirectTo" value="{{ app.request.requestUri }}">
+                                <input class="form-control" type="number" name="quantity" value="1" min="1" max="{{ product.stock }}" aria-label="Quantity" style="max-width: 100px;">
+                                <button class="btn btn-np flex-grow-1" type="submit">
+                                    <i class="bi bi-cart-plus"></i> Add to cart
+                                </button>
+                            </form>
+                        {% else %}
+                            <a class="btn btn-np w-100 mt-4" href="{{ path('app_login', {redirectTo: app.request.requestUri}) }}">
+                                <i class="bi bi-cart-plus"></i> Login to add to cart
+                            </a>
+                        {% endif %}
                     {% endif %}
                 </div>
             </div>

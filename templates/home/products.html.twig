@@ -115,12 +115,20 @@
                                         View details
                                     </a>
                                     {% if product.stock > 0 %}
-                                        <form method="post" action="{{ path('cart_add', {id: product.id}) }}" class="mt-2">
-                                            <input type="hidden" name="_token" value="{{ csrf_token('cart_add_' ~ product.id) }}">
-                                            <button class="btn btn-outline-dark w-100 rounded-pill" type="submit">
-                                                <i class="bi bi-cart-plus"></i> Add to cart
-                                            </button>
-                                        </form>
+                                        {% if app.user %}
+                                            <form method="post" action="{{ path('cart_add', {id: product.id}) }}" class="mt-2">
+                                                <input type="hidden" name="_token" value="{{ csrf_token('cart_add_' ~ product.id) }}">
+                                                <input type="hidden" name="redirectTo" value="{{ app.request.requestUri }}">
+                                                <button class="btn btn-outline-dark w-100 rounded-pill" type="submit">
+                                                    <i class="bi bi-cart-plus"></i> Add to cart
+                                                </button>
+                                            </form>
+                                        {% else %}
+                                            <a class="btn btn-outline-dark w-100 rounded-pill mt-2"
+                                               href="{{ path('app_login', {redirectTo: app.request.requestUri}) }}">
+                                                <i class="bi bi-cart-plus"></i> Login to add
+                                            </a>
+                                        {% endif %}
                                     {% endif %}
                                 </div>
                             </article>

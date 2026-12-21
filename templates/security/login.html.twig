@@ -52,6 +52,10 @@
                     name="_csrf_token"
                     value="{{ csrf_token('authenticate') }}"
                 >
+                {% set redirectTo = app.request.query.get('redirectTo') %}
+                {% if redirectTo %}
+                    <input type="hidden" name="_target_path" value="{{ redirectTo }}">
+                {% endif %}
 
                 <div>
                     <label class="auth-label" for="login-email">
