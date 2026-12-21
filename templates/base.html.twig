@@ -79,7 +79,7 @@
                             <span class="header-action-name">Cart</span>
                             {% set cartCount = app.session.get('cart', {})|length %}
                             {% if cartCount > 0 %}
-                                <span class="cart-count">
+                                <span class="cart-count" id="header-cart-count">
                                     {{ cartCount }}
                                 </span>
                             {% endif %}
@@ -170,6 +170,40 @@
         </footer>
 
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script>
+            (function () {
+                const cookie = document.cookie.split('; ').find(function (item) {
+                    return item.startsWith('np_cart=');
+                });
+                if (!cookie) return;
+
+                let cart = {};
+                try {
+                    cart = JSON.parse(decodeURIComponent(cookie.split('=').slice(1).join('=')));
+                } catch (error) {
+                    return;
+                }
+
+                const count = Object.values(cart).reduce(function (total, quantity) {
+                    return total + Math.max(0, parseInt(quantity, 10) || 0);
+                }, 0);
+                const cartLink = document.querySelector('.header-cart');
+                if (!cartLink) return;
+
+                let badge = document.getElementById('header-cart-count');
+                if (count > 0) {
+                    if (!badge) {
+                        badge = document.createElement('span');
+                        badge.id = 'header-cart-count';
+                        badge.className = 'cart-count';
+                        cartLink.appendChild(badge);
+                    }
+                    badge.textContent = count;
+                } else if (badge) {
+                    badge.remove();
+                }
+            })();
+        </script>
 
     </body>
 </html>

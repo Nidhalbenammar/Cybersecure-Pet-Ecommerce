@@ -10,17 +10,64 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpFoundation\Cookie;
 use Symfony\Component\HttpFoundation\Session\SessionInterface;
 use Symfony\Component\Routing\Attribute\Route;
 
 #[Route('/cart', name: 'cart_')]
 final class CartController extends AbstractController
 {
+    private const CART_COOKIE = 'np_cart';
+    private const CART_COOKIE_LIFETIME = 604800;
+
+    private function getCart(Request $request, SessionInterface $session): array
+    {
+        $cartCookie = $request->cookies->getString(self::CART_COOKIE);
+        $cart = [];
+
+        if ($cartCookie !== '') {
+            $decoded = json_decode($cartCookie, true);
+            if (is_array($decoded)) {
+                $cart = $decoded;
+            }
+        }
+
+        if ($cart === []) {
+            $cart = $session->get('cart', []);
+        }
+
+        foreach ($cart as $productId => $quantity) {
+            if (!is_numeric($productId) || (int) $quantity < 1) {
+                unset($cart[$productId]);
+            }
+        }
+
+        $session->set('cart', $cart);
+        return $cart;
+    }
+
+    private function saveCart(Response $response, array $cart): Response
+    {
+        $value = $cart === [] ? '' : json_encode($cart, JSON_UNESCAPED_SLASHES);
+        $response->headers->setCookie(Cookie::create(
+            self::CART_COOKIE,
+            $value,
+            $cart === [] ? time() - 3600 : time() + self::CART_COOKIE_LIFETIME,
+            '/',
+            null,
+            null,
+            false,
+            false,
+            Cookie::SAMESITE_LAX,
+        ));
+        return $response;
+    }
+
     #[Route('', name: 'index', methods: ['GET'])]
-    public function index(SessionInterface $session, EntityManagerInterface $entityManager): Response
+    public function index(Request $request, SessionInterface $session, EntityManagerInterface $entityManager): Response
     {
         $this->denyAccessUnlessGranted('ROLE_USER');
-        $cart = $session->get('cart', []);
+        $cart = $this->getCart($request, $session);
         $lines = [];
         $total = 0.0;
 
@@ -57,7 +104,7 @@ final class CartController extends AbstractController
             return $this->redirectToRoute('app_product_details', ['slug' => $product->getSlug()]);
         }
 
-        $cart = $session->get('cart', []);
+        $cart = $this->getCart($request, $session);
         $quantity = max(1, $request->request->getInt('quantity', 1));
         $current = (int) ($cart[(string) $product->getId()] ?? 0);
         $cart[(string) $product->getId()] = min($product->getStock(), $current + $quantity);
@@ -66,9 +113,10 @@ final class CartController extends AbstractController
         $this->addFlash('success', 'Product added to your cart.');
         $redirectTo = $request->request->getString('redirectTo');
         if (str_starts_with($redirectTo, '/') && !str_starts_with($redirectTo, '//')) {
-            return new Response('', 303, ['Location' => $redirectTo]);
+            $response = new Response('', 303, ['Location' => $redirectTo]);
+            return $this->saveCart($response, $cart);
         }
-        return $this->redirectToRoute('cart_index');
+        return $this->saveCart($this->redirectToRoute('cart_index'), $cart);
     }
 
     #[Route('/update/{id}', name: 'update', methods: ['POST'])]
@@ -82,7 +130,7 @@ final class CartController extends AbstractController
             throw $this->createAccessDeniedException();
         }
 
-        $cart = $session->get('cart', []);
+        $cart = $this->getCart($request, $session);
         $quantity = $request->request->getInt('quantity');
         if ($quantity < 1) {
             unset($cart[(string) $product->getId()]);
@@ -90,7 +138,7 @@ final class CartController extends AbstractController
             $cart[(string) $product->getId()] = min($quantity, $product->getStock());
         }
         $session->set('cart', $cart);
-        return $this->redirectToRoute('cart_index');
+        return $this->saveCart($this->redirectToRoute('cart_index'), $cart);
     }
 
     #[Route('/remove/{id}', name: 'remove', methods: ['POST'])]
@@ -101,10 +149,10 @@ final class CartController extends AbstractController
             throw $this->createAccessDeniedException();
         }
 
-        $cart = $session->get('cart', []);
+        $cart = $this->getCart($request, $session);
         unset($cart[(string) $product->getId()]);
         $session->set('cart', $cart);
-        return $this->redirectToRoute('cart_index');
+        return $this->saveCart($this->redirectToRoute('cart_index'), $cart);
     }
 
     #[Route('/confirm', name: 'confirm', methods: ['POST'])]
@@ -118,7 +166,7 @@ final class CartController extends AbstractController
             throw $this->createAccessDeniedException();
         }
 
-        $cart = $session->get('cart', []);
+        $cart = $this->getCart($request, $session);
         if ($cart === []) {
             $this->addFlash('danger', 'Your cart is empty.');
             return $this->redirectToRoute('cart_index');
@@ -159,6 +207,6 @@ final class CartController extends AbstractController
         $session->remove('cart');
 
         $this->addFlash('success', 'Your order request was sent to the administration.');
-        return $this->redirectToRoute('order_history');
+        return $this->saveCart($this->redirectToRoute('order_history'), []);
     }
 }
