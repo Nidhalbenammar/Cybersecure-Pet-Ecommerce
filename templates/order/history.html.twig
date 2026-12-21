@@ -1,0 +1,50 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Order History{% endblock %}
+
+{% block body %}
+<main class="container py-5">
+    <h1 class="display-6 fw-bold mb-4">Order History</h1>
+
+    {% if orders is empty %}
+        <div class="text-center bg-white border rounded-4 py-5">
+            <i class="bi bi-bag display-4 text-muted"></i>
+            <h2 class="h4 mt-3">No orders yet</h2>
+            <a class="btn btn-np mt-2" href="{{ path('app_products_catalog') }}">Shop now</a>
+        </div>
+    {% else %}
+        <div class="table-responsive bg-white border rounded-4 p-3">
+            <table class="table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Reference</th>
+                        <th>Date</th>
+                        <th>Items</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for order in orders %}
+                    <tr>
+                        <td class="fw-bold">{{ order.reference }}</td>
+                        <td>{{ order.createdAt|date('d/m/Y H:i') }}</td>
+                        <td>{{ order.items|length }}</td>
+                        <td>{{ order.total|number_format(3, '.', ',') }} DT</td>
+                        <td>
+                            <span class="badge {{ order.status == 'confirmed' ? 'text-bg-success' : (order.status == 'cancelled' ? 'text-bg-danger' : 'text-bg-warning') }}">
+                                {{ order.status|capitalize }}
+                            </span>
+                        </td>
+                        <td>
+                            <a class="btn btn-outline-dark btn-sm" href="{{ path('order_show', {id: order.id}) }}">View</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endif %}
+</main>
+{% endblock %}

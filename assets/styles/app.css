@@ -37,6 +37,22 @@ body {
     padding: 0.85rem 1rem;
 }
 
+.store-nav .nav-store-link {
+    color: #111;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    font-weight: 800;
+    padding: 0.75rem 0.9rem;
+    text-decoration: none;
+}
+
+.store-nav .nav-store-link:hover,
+.store-nav .nav-store-link:focus {
+    color: #000;
+    background: transparent;
+}
+
 .store-footer {
     background: var(--np-black);
     color: #fff;

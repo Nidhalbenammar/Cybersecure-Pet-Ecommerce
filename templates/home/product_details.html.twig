@@ -73,6 +73,16 @@
                             <p class="text-muted mb-0">No additional description is available for this product.</p>
                         {% endif %}
                     </div>
+
+                    {% if product.stock > 0 %}
+                        <form method="post" action="{{ path('cart_add', {id: product.id}) }}" class="d-flex gap-2 mt-4">
+                            <input type="hidden" name="_token" value="{{ csrf_token('cart_add_' ~ product.id) }}">
+                            <input class="form-control" type="number" name="quantity" value="1" min="1" max="{{ product.stock }}" aria-label="Quantity" style="max-width: 100px;">
+                            <button class="btn btn-np flex-grow-1" type="submit">
+                                <i class="bi bi-cart-plus"></i> Add to cart
+                            </button>
+                        </form>
+                    {% endif %}
                 </div>
             </div>
         </div>

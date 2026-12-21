@@ -1,0 +1,61 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}My Cart{% endblock %}
+
+{% block body %}
+<main class="container py-5">
+    <h1 class="display-6 fw-bold mb-4">My Cart</h1>
+
+    {% if lines is empty %}
+        <div class="text-center bg-white border rounded-4 py-5">
+            <i class="bi bi-cart-x display-4 text-muted"></i>
+            <h2 class="h4 mt-3">Your cart is empty</h2>
+            <a class="btn btn-np mt-2" href="{{ path('app_products_catalog') }}">Browse products</a>
+        </div>
+    {% else %}
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="bg-white border rounded-4 p-3">
+                    {% for line in lines %}
+                        <div class="d-flex align-items-center gap-3 border-bottom py-3">
+                            <img src="{{ line.product.imageName ? asset('uploads/products/' ~ line.product.imageName) : asset('images/placeholder.svg') }}"
+                                 alt="{{ line.product.name }}" width="82" height="82" class="rounded object-fit-cover">
+                            <div class="flex-grow-1">
+                                <h2 class="h6 fw-bold mb-1">{{ line.product.name }}</h2>
+                                <span class="text-muted">{{ line.product.price|number_format(3, '.', ',') }} DT</span>
+                            </div>
+                            <form method="post" action="{{ path('cart_update', {id: line.product.id}) }}" class="d-flex gap-2">
+                                <input type="hidden" name="_token" value="{{ csrf_token('cart_update_' ~ line.product.id) }}">
+                                <input class="form-control" type="number" name="quantity" value="{{ line.quantity }}" min="1" max="{{ line.product.stock }}" style="width: 85px;">
+                                <button class="btn btn-outline-dark btn-sm" type="submit">Update</button>
+                            </form>
+                            <strong>{{ line.subtotal|number_format(3, '.', ',') }} DT</strong>
+                            <form method="post" action="{{ path('cart_remove', {id: line.product.id}) }}">
+                                <input type="hidden" name="_token" value="{{ csrf_token('cart_remove_' ~ line.product.id) }}">
+                                <button class="btn btn-outline-danger btn-sm" type="submit" title="Remove">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </form>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <aside class="bg-white border rounded-4 p-4">
+                    <h2 class="h5 fw-bold">Order Summary</h2>
+                    <div class="d-flex justify-content-between border-top mt-3 pt-3">
+                        <strong>Total</strong>
+                        <strong>{{ total|number_format(3, '.', ',') }} DT</strong>
+                    </div>
+                    <form method="post" action="{{ path('cart_confirm') }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('cart_confirm') }}">
+                        <button class="btn btn-np w-100 mt-3" type="submit">
+                            Confirm order
+                        </button>
+                    </form>
+                </aside>
+            </div>
+        </div>
+    {% endif %}
+</main>
+{% endblock %}

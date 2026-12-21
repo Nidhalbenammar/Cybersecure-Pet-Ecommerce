@@ -64,9 +64,24 @@
 
                     {% endif %}
 
-                    <button class="btn btn-light rounded-circle" type="button">
-                        <i class="bi bi-cart3"></i>
-                    </button>
+                    {% if app.user %}
+                        <a class="btn btn-light rounded-circle position-relative"
+                           href="{{ path('cart_index') }}"
+                           title="Cart">
+                            <i class="bi bi-cart3"></i>
+                            {% set cartCount = app.session.get('cart', {})|length %}
+                            {% if cartCount > 0 %}
+                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                    {{ cartCount }}
+                                </span>
+                            {% endif %}
+                        </a>
+
+                        <a class="btn btn-light rounded-pill"
+                           href="{{ path('order_history') }}">
+                            Order History
+                        </a>
+                    {% endif %}
 
                 </div>
             </div>
@@ -79,37 +94,33 @@
                 <ul class="nav gap-2 align-items-center">
 
                     <li class="nav-item">
-                        <a class="btn btn-np" href="{{ path('app_home') }}">
+                        <a class="nav-store-link" href="{{ path('app_home') }}">
                             Home
                         </a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="btn btn-np" href="{{ path('app_products_catalog') }}">
+                        <a class="nav-store-link" href="{{ path('app_products_catalog') }}">
                             Products
                         </a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="btn btn-np" href="{{ path('app_adoption') }}">
+                        <a class="nav-store-link" href="{{ path('app_adoption') }}">
                             Adoption
                         </a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="btn btn-np" href="{{ path('app_veterinary_care') }}">
+                        <a class="nav-store-link" href="{{ path('app_veterinary_care') }}">
                             Veterinary care
                         </a>
                     </li>
 
-                    <li class="nav-item">
-                        <a class="btn btn-np" href="{{ path('app_home') }}#about">
-                            About us
-                        </a>
-                    </li>
+                    
 
                     <li class="nav-item">
-                        <a class="btn btn-np" href="{{ path('donation_new') }}">
+                        <a class="nav-store-link" href="{{ path('donation_new') }}">
                             Donations
                         </a>
                     </li>

@@ -34,6 +34,8 @@ security:
         - { path: ^/adoption, roles: ROLE_USER }
         - { path: ^/veterinary/care, roles: ROLE_USER }
         - { path: ^/donations, roles: ROLE_USER }
+        - { path: ^/cart, roles: ROLE_USER }
+        - { path: ^/orders, roles: ROLE_USER }
 
 when@test:
     security:

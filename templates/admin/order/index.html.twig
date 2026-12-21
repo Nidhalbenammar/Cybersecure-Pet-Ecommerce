@@ -1,0 +1,70 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Orders Management{% endblock %}
+{% block page_title %}Orders Management{% endblock %}
+{% block page_subtitle %}Review and confirm customer order requests{% endblock %}
+
+{% block body %}
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4 class="mb-0">All Orders</h4>
+            <span class="text-muted">{{ orders|length }} orders</span>
+        </div>
+
+        {% if orders is empty %}
+            <div class="text-center py-5">
+                <i class="bi bi-bag display-4 text-muted"></i>
+                <h5 class="mt-3">No orders yet</h5>
+            </div>
+        {% else %}
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Reference</th>
+                            <th>Customer</th>
+                            <th>Items</th>
+                            <th>Total</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {% for order in orders %}
+                        <tr>
+                            <td class="fw-bold">{{ order.reference }}</td>
+                            <td>{{ order.user.fullName }}<br><small class="text-muted">{{ order.user.email }}</small></td>
+                            <td>
+                                {% for item in order.items %}
+                                    {{ item.productName }} × {{ item.quantity }}{% if not loop.last %}<br>{% endif %}
+                                {% endfor %}
+                            </td>
+                            <td>{{ order.total|number_format(3, '.', ',') }} DT</td>
+                            <td>{{ order.createdAt|date('d/m/Y H:i') }}</td>
+                            <td>
+                                <span class="badge {{ order.status == 'confirmed' ? 'text-bg-success' : (order.status == 'cancelled' ? 'text-bg-danger' : 'text-bg-warning') }}">
+                                    {{ order.status|capitalize }}
+                                </span>
+                            </td>
+                            <td>
+                                <form method="post" action="{{ path('admin_order_status', {id: order.id}) }}" class="d-flex gap-2">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('order_status_' ~ order.id) }}">
+                                    {% if order.status != 'confirmed' %}
+                                        <button class="btn btn-success btn-sm" name="status" value="confirmed" type="submit">Confirm</button>
+                                    {% endif %}
+                                    {% if order.status != 'cancelled' %}
+                                        <button class="btn btn-outline-danger btn-sm" name="status" value="cancelled" type="submit">Cancel</button>
+                                    {% endif %}
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
