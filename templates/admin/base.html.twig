@@ -120,8 +120,8 @@
 {% block javascripts %}{% endblock %}
 
 <script>
-    function bindCategoryDeletePopups() {
-        document.querySelectorAll('.category-delete-form').forEach(function (form) {
+    function bindDeletePopups() {
+        document.querySelectorAll('.category-delete-form, .product-delete-form').forEach(function (form) {
             if (form.dataset.sweetAlertBound === '1') {
                 return;
             }
@@ -130,13 +130,16 @@
             form.addEventListener('submit', function (event) {
                 event.preventDefault();
 
-                const button = form.querySelector('[data-category-name]');
-                const categoryName = button ? button.dataset.categoryName : 'this category';
+                const isProduct = form.classList.contains('product-delete-form');
+                const nameAttribute = isProduct ? '[data-product-name]' : '[data-category-name]';
+                const button = form.querySelector(nameAttribute);
+                const itemName = button ? button.dataset.productName || button.dataset.categoryName : (isProduct ? 'this product' : 'this category');
+                const itemType = isProduct ? 'product' : 'category';
 
                 if (typeof Swal !== 'undefined') {
                     Swal.fire({
-                        title: 'Delete category?',
-                        text: 'Category "' + categoryName + '" will be permanently deleted.',
+                        title: 'Delete ' + itemType + '?',
+                        text: (isProduct ? 'Product' : 'Category') + ' "' + itemName + '" will be permanently deleted.',
                         icon: 'warning',
                         showCancelButton: true,
                         confirmButtonText: 'Yes, delete',
@@ -149,16 +152,16 @@
                             form.submit();
                         }
                     });
-                } else if (window.confirm('Delete category "' + categoryName + '"?')) {
+                } else if (window.confirm('Delete ' + itemType + ' "' + itemName + '"?')) {
                     form.submit();
                 }
             });
         });
     }
 
-    bindCategoryDeletePopups();
-    document.addEventListener('turbo:load', bindCategoryDeletePopups);
-    document.addEventListener('DOMContentLoaded', bindCategoryDeletePopups);
+    bindDeletePopups();
+    document.addEventListener('turbo:load', bindDeletePopups);
+    document.addEventListener('DOMContentLoaded', bindDeletePopups);
 </script>
 
 </body>

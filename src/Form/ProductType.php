@@ -31,13 +31,17 @@ class ProductType extends AbstractType
 
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
+        $isNew = !isset($options['data']) || $options['data']->getId() === null;
+
         $builder
             ->add('name', TextType::class, [
                 'label' => 'Product name',
+                'required' => true,
                 'attr' => ['placeholder' => 'e.g. Nylon harness M beige'],
             ])
             ->add('sku', TextType::class, [
                 'label' => 'SKU',
+                'required' => true,
                 'attr' => ['placeholder' => 'NPS-DOG-001'],
             ])
             ->add('category', EntityType::class, [
@@ -45,9 +49,11 @@ class ProductType extends AbstractType
                 'choice_label' => 'name',
                 'placeholder' => 'Choose a category',
                 'label' => 'Category',
+                'required' => true,
             ])
             ->add('animalType', ChoiceType::class, [
                 'label' => 'For',
+                'required' => true,
                 'choices' => [
                     'Dogs' => 'dog',
                     'Cats' => 'cat',
@@ -56,7 +62,7 @@ class ProductType extends AbstractType
             ])
             ->add('shortDescription', TextType::class, [
                 'label' => 'Short description',
-                'required' => false,
+                'required' => true,
                 'attr' => ['placeholder' => 'One-line subtitle'],
             ])
             ->add('description', TextareaType::class, [
@@ -66,6 +72,7 @@ class ProductType extends AbstractType
             ])
             ->add('price', NumberType::class, [
                 'label' => 'Price (DT)',
+                'required' => true,
                 'scale' => 3,
                 'html5' => true,
                 'attr' => ['step' => '0.001', 'min' => '0'],
@@ -79,6 +86,7 @@ class ProductType extends AbstractType
             ])
             ->add('stock', IntegerType::class, [
                 'label' => 'Stock',
+                'required' => true,
                 'attr' => ['min' => 0],
             ])
             ->add('isPromo', CheckboxType::class, [
@@ -93,7 +101,7 @@ class ProductType extends AbstractType
             ->add('imageFile', FileType::class, [
                 'label' => 'Product photo',
                 'mapped' => false,
-                'required' => false,
+                'required' => $isNew,
                 'constraints' => [
                     new File(
                         maxSize: '3M',
@@ -101,10 +109,6 @@ class ProductType extends AbstractType
                         mimeTypesMessage: 'Please upload a JPG, PNG or WebP image.',
                     ),
                 ],
-            ])
-            ->add('isActive', CheckboxType::class, [
-                'label' => 'Visible on the store',
-                'required' => false,
             ])
         ;
 

@@ -1,4 +1,4 @@
-<form method="post" action="{{ path('app_product_delete', {id: product.id}) }}" onsubmit="return confirm('Delete this product?');" class="d-inline">
+<form method="post" action="{{ path('app_product_delete', {id: product.id}) }}" class="d-inline product-delete-form">
     <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ product.id) }}">
-    <button class="btn btn-outline-danger rounded-pill">Delete</button>
+    <button type="submit" class="btn btn-outline-danger rounded-pill" data-product-name="{{ product.name }}">Delete</button>
 </form>
