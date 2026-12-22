@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -65,15 +65,16 @@
 </head>
 <body class="account-success">
     <div class="success-card" role="alert" aria-live="assertive">
-        <div class="success-icon">✓</div>
+        <div class="success-icon">âœ“</div>
         <h1>Account created successfully!</h1>
         <p>Your account is ready. Redirecting to login...</p>
         <div class="success-progress"><span></span></div>
     </div>
     <script>
         window.setTimeout(function () {
-            window.location.replace({{ loginUrl|json_encode|raw }});
+            window.location.replace({{ loginUrl|json_encode(15)|raw }});
         }, 1000);
     </script>
 </body>
 </html>
+

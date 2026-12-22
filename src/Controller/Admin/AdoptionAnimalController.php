@@ -3,6 +3,7 @@
 namespace App\Controller\Admin;
 
 use App\Entity\AdoptionAnimal;
+use Symfony\Component\HttpFoundation\File\Exception\FileException;
 use App\Form\AdoptionAnimalType;
 use App\Repository\AdoptionAnimalRepository;
 use App\Repository\AdoptionRequestRepository;
@@ -26,7 +27,7 @@ final class AdoptionAnimalController extends AbstractController
         ]);
     }
 
-    #[Route('/new', name: 'admin_adoption_animal_new')]
+        #[Route('/new', name: 'admin_adoption_animal_new')]
     public function new(
         Request $request,
         EntityManagerInterface $entityManager,
@@ -47,7 +48,13 @@ final class AdoptionAnimalController extends AbstractController
                 );
 
                 $safeFilename = $slugger->slug($originalFilename);
-                $newFilename = $safeFilename . '-' . uniqid() . '.' . $imageFile->guessExtension();
+                $extension = $imageFile->guessExtension();
+
+                if ($extension === null) {
+                    throw new FileException('Unable to determine image type.');
+                }
+
+                $newFilename = $safeFilename . '-' . bin2hex(random_bytes(16)) . '.' . $extension;
 
                 $uploadsDirectory = $this->getParameter('kernel.project_dir') . '/public/uploads/adoption';
 
@@ -71,74 +78,100 @@ final class AdoptionAnimalController extends AbstractController
             'form' => $form,
         ]);
     }
+#[Route('/{id}/edit', name: 'admin_adoption_animal_edit')]
+public function edit(
+    AdoptionAnimal $animal,
+    Request $request,
+    EntityManagerInterface $entityManager,
+    SluggerInterface $slugger
+): Response {
+    $form = $this->createForm(AdoptionAnimalType::class, $animal);
+    $form->handleRequest($request);
 
-    #[Route('/{id}/edit', name: 'admin_adoption_animal_edit')]
-    public function edit(
-        AdoptionAnimal $animal,
-        Request $request,
-        EntityManagerInterface $entityManager,
-        SluggerInterface $slugger
-    ): Response {
-        $form = $this->createForm(AdoptionAnimalType::class, $animal);
-        $form->handleRequest($request);
+    if ($form->isSubmitted() && $form->isValid()) {
+        $imageFile = $form->get('imageFile')->getData();
+        $oldImage = null;
 
-        if ($form->isSubmitted() && $form->isValid()) {
-            $imageFile = $form->get('imageFile')->getData();
+        if ($imageFile) {
+            $originalFilename = pathinfo(
+                $imageFile->getClientOriginalName(),
+                PATHINFO_FILENAME
+            );
 
-            if ($imageFile) {
-                $originalFilename = pathinfo(
-                    $imageFile->getClientOriginalName(),
-                    PATHINFO_FILENAME
-                );
+            $safeFilename = $slugger->slug($originalFilename);
+            $extension = $imageFile->guessExtension();
 
-                $safeFilename = $slugger->slug($originalFilename);
-                $newFilename = $safeFilename . '-' . uniqid() . '.' . $imageFile->guessExtension();
-
-                $uploadsDirectory = $this->getParameter('kernel.project_dir') . '/public/uploads/adoption';
-
-                $imageFile->move($uploadsDirectory, $newFilename);
-
-                $animal->setImage('uploads/adoption/' . $newFilename);
+            if ($extension === null) {
+                throw new FileException('Unable to determine image type.');
             }
 
-            $entityManager->flush();
+            $newFilename = $safeFilename . '-' . bin2hex(random_bytes(16)) . '.' . $extension;
 
-            $this->addFlash('success', 'Animal updated successfully!');
+            $uploadsDirectory = $this->getParameter('kernel.project_dir') . '/public/uploads/adoption';
 
-            return $this->redirectToRoute('admin_adoption_animal_index');
+            $oldImage = $animal->getImage();
+
+            $imageFile->move($uploadsDirectory, $newFilename);
+
+            $animal->setImage('uploads/adoption/' . $newFilename);
         }
 
-        return $this->render('admin/adoption_animal/edit.html.twig', [
-            'animal' => $animal,
-            'form' => $form,
-        ]);
-    }
-
-    #[Route('/{id}/delete', name: 'admin_adoption_animal_delete', methods: ['POST'])]
-    public function delete(
-        AdoptionAnimal $animal,
-        Request $request,
-        AdoptionRequestRepository $requestRepository,
-        EntityManagerInterface $entityManager
-    ): Response {
-        if (!$this->isCsrfTokenValid(
-            'delete' . $animal->getId(),
-            $request->request->get('_token')
-        )) {
-            throw $this->createAccessDeniedException();
-        }
-
-        if ($requestRepository->count(['animal' => $animal]) > 0) {
-            $this->addFlash('warning', 'This animal has adoption requests and cannot be deleted. You can mark it as unavailable instead.');
-
-            return $this->redirectToRoute('admin_adoption_animal_index');
-        }
-
-        $entityManager->remove($animal);
         $entityManager->flush();
 
-        $this->addFlash('success', 'Animal deleted successfully!');
+        if ($oldImage !== null && str_starts_with($oldImage, 'uploads/adoption/')) {
+            $oldImagePath = $this->getParameter('kernel.project_dir') . '/public/' . $oldImage;
+
+            if (is_file($oldImagePath)) {
+                unlink($oldImagePath);
+            }
+        }
+
+        $this->addFlash('success', 'Animal updated successfully!');
 
         return $this->redirectToRoute('admin_adoption_animal_index');
     }
+
+    return $this->render('admin/adoption_animal/edit.html.twig', [
+        'animal' => $animal,
+        'form' => $form,
+    ]);
+}
+#[Route('/{id}/delete', name: 'admin_adoption_animal_delete', methods: ['POST'])]
+public function delete(
+    AdoptionAnimal $animal,
+    Request $request,
+    AdoptionRequestRepository $requestRepository,
+    EntityManagerInterface $entityManager
+): Response {
+    if (!$this->isCsrfTokenValid(
+        'delete' . $animal->getId(),
+        $request->request->get('_token')
+    )) {
+        throw $this->createAccessDeniedException();
+    }
+
+    if ($requestRepository->count(['animal' => $animal]) > 0) {
+        $this->addFlash('warning', 'This animal has adoption requests and cannot be deleted.');
+
+        return $this->redirectToRoute('admin_adoption_animal_index');
+    }
+
+    $image = $animal->getImage();
+
+    $entityManager->remove($animal);
+    $entityManager->flush();
+
+    if ($image !== null && str_starts_with($image, 'uploads/adoption/')) {
+        $imagePath = $this->getParameter('kernel.project_dir')
+            . '/public/' . $image;
+
+        if (is_file($imagePath)) {
+            unlink($imagePath);
+        }
+    }
+
+    $this->addFlash('success', 'Animal deleted successfully!');
+
+    return $this->redirectToRoute('admin_adoption_animal_index');
+}
 }

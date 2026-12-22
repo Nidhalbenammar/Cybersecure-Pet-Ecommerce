@@ -284,8 +284,8 @@
         new Chart(document.getElementById('categoryChart'), {
             type: 'bar',
             data: {
-                labels: {{ categoryChartLabels|json_encode|raw }},
-                datasets: [{label: 'Products', data: {{ categoryChartCounts|json_encode|raw }}, backgroundColor: '#f5a623', borderRadius: 8}]
+                labels: {{ categoryChartLabels|json_encode(15)|raw }},
+                datasets: [{label: 'Products', data: {{ categoryChartCounts|json_encode(15)|raw }}, backgroundColor: '#f5a623', borderRadius: 8}]
             },
             options: {responsive: true, maintainAspectRatio: false, plugins: {legend: {display: false}}, scales: {y: {beginAtZero: true, ticks: {precision: 0}}, x: {grid: {display: false}}}}
         });
@@ -293,8 +293,8 @@
         new Chart(document.getElementById('orderStatusChart'), {
             type: 'doughnut',
             data: {
-                labels: {{ orderStatusLabels|json_encode|raw }},
-                datasets: [{data: {{ orderStatusCounts|json_encode|raw }}, backgroundColor: ['#ffd54a', '#22c55e', '#ef4444'], borderWidth: 0}]
+                labels: {{ orderStatusLabels|json_encode(15)|raw }},
+                datasets: [{data: {{ orderStatusCounts|json_encode(15)|raw }}, backgroundColor: ['#ffd54a', '#22c55e', '#ef4444'], borderWidth: 0}]
             },
             options: {responsive: true, maintainAspectRatio: false, cutout: '68%', plugins: {legend: {position: 'bottom'}}}
         });
@@ -302,8 +302,8 @@
         new Chart(document.getElementById('stockChart'), {
             type: 'bar',
             data: {
-                labels: {{ stockChartLabels|json_encode|raw }},
-                datasets: [{label: 'Stock', data: {{ stockChartCounts|json_encode|raw }}, backgroundColor: '#111111', borderRadius: 7}]
+                labels: {{ stockChartLabels|json_encode(15)|raw }},
+                datasets: [{label: 'Stock', data: {{ stockChartCounts|json_encode(15)|raw }}, backgroundColor: '#111111', borderRadius: 7}]
             },
             options: {indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: {legend: {display: false}}, scales: {x: {beginAtZero: true, ticks: {precision: 0}}, y: {grid: {display: false}}}}
         });
@@ -311,8 +311,8 @@
         new Chart(document.getElementById('orderMonthlyChart'), {
             type: 'line',
             data: {
-                labels: {{ orderMonthlyLabels|json_encode|raw }},
-                datasets: [{label: 'Orders', data: {{ orderMonthlyCounts|json_encode|raw }}, borderColor: '#f5a623', backgroundColor: 'rgba(245,166,35,.18)', fill: true, tension: 0.35, pointRadius: 4, pointBackgroundColor: '#111111'}]
+                labels: {{ orderMonthlyLabels|json_encode(15)|raw }},
+                datasets: [{label: 'Orders', data: {{ orderMonthlyCounts|json_encode(15)|raw }}, borderColor: '#f5a623', backgroundColor: 'rgba(245,166,35,.18)', fill: true, tension: 0.35, pointRadius: 4, pointBackgroundColor: '#111111'}]
             },
             options: {responsive: true, maintainAspectRatio: false, plugins: {legend: {display: false}}, scales: {y: {beginAtZero: true, ticks: {precision: 0}}}}
         });
@@ -320,3 +320,4 @@
 </script>
 
 {% endblock %}
+

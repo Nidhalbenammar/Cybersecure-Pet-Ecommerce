@@ -2,6 +2,7 @@
 
 namespace App\Entity;
 
+use Symfony\Component\Validator\Constraints as Assert;
 use Doctrine\ORM\Mapping as ORM;
 use App\Entity\User;
 
@@ -25,7 +26,11 @@ class Donation
     private ?string $amount = null;
 
     #[ORM\Column(length: 100, nullable: true)]
-    private ?string $accessoryName = null;
+#[Assert\Length(
+    max: 100,
+    maxMessage: 'Accessory name cannot exceed {{ limit }} characters.'
+)]
+private ?string $accessoryName = null;
 
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $photoFilename = null;
@@ -45,9 +50,12 @@ class Donation
     #[ORM\Column(length: 20, nullable: true)]
     private ?string $unit = null;
 
-    #[ORM\Column(type: 'text', nullable: true)]
-    private ?string $message = null;
-
+   #[ORM\Column(type: 'text', nullable: true)]
+#[Assert\Length(
+    max: 1000,
+    maxMessage: 'Your message cannot exceed {{ limit }} characters.'
+)]
+private ?string $message = null;
     #[ORM\Column(length: 20)]
     private string $status = 'pending';
 

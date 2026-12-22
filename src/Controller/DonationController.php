@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use Symfony\Component\Validator\Validator\ValidatorInterface;
 use App\Entity\Donation;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -29,10 +30,11 @@ class DonationController extends AbstractController
 
     #[Route('/new', name: 'donation_new', methods: ['GET', 'POST'])]
     public function new(
-        Request $request,
-        EntityManagerInterface $entityManager,
-        SluggerInterface $slugger
-    ): Response {
+    Request $request,
+    EntityManagerInterface $entityManager,
+    SluggerInterface $slugger,
+    ValidatorInterface $validator
+): Response {
         $this->denyAccessUnlessGranted('ROLE_USER');
 
         if ($request->isMethod('POST')) {
@@ -50,6 +52,12 @@ class DonationController extends AbstractController
             $donation->setUser($this->getUser());
             $donation->setType($type);
             $donation->setMessage(trim((string) $request->request->get('message')) ?: null);
+            $messageErrors = $validator->validateProperty($donation, 'message');
+
+if (count($messageErrors) > 0) {
+    $this->addFlash('danger', 'Your message cannot exceed 1000 characters.');
+    return $this->redirectToRoute('donation_new');
+}
 
             if ($type === 'money') {
                 $amount = $request->request->get('amount');
@@ -85,9 +93,17 @@ class DonationController extends AbstractController
                     return $this->redirectToRoute('donation_new');
                 }
 
-                $donation->setAccessoryName($name);
-                $donation->setItemCondition($condition);
-                $donation->setPhotoFilename($newFilename);
+               $donation->setAccessoryName($name);
+
+$nameErrors = $validator->validateProperty($donation, 'accessoryName');
+
+if (count($nameErrors) > 0) {
+    $this->addFlash('danger', 'Accessory name cannot exceed 100 characters.');
+    return $this->redirectToRoute('donation_new');
+}
+
+$donation->setItemCondition($condition);
+$donation->setPhotoFilename($newFilename);
             }
 
             if ($type === 'food') {

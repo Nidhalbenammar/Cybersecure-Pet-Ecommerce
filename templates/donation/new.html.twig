@@ -12,6 +12,11 @@
     </div>
 
     <div class="card border-0 shadow p-4">
+{% for message in app.flashes('danger') %}
+    <div class="alert alert-danger" role="alert">
+        {{ message }}
+    </div>
+{% endfor %}
         <form method="post" action="{{ path('donation_new') }}" enctype="multipart/form-data">
 
             <input type="hidden" name="_token" value="{{ csrf_token('donation') }}">

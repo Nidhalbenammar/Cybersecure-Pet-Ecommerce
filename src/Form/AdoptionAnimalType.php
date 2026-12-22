@@ -11,6 +11,7 @@ use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Validator\Constraints\File;
 
 class AdoptionAnimalType extends AbstractType
 {
@@ -36,10 +37,17 @@ class AdoptionAnimalType extends AbstractType
             ->add('description', TextareaType::class, [
                 'required' => false,
             ])
-            ->add('imageFile', FileType::class, [
-                'mapped' => false,
-                'required' => false,
-            ])
+           ->add('imageFile', FileType::class, [
+    'mapped' => false,
+    'required' => false,
+    'constraints' => [
+        new File(
+            maxSize: '3M',
+            mimeTypes: ['image/jpeg', 'image/png', 'image/webp'],
+            mimeTypesMessage: 'Please upload a JPG, PNG or WebP image.',
+        ),
+    ],
+])
             ->add('healthStatus', TextType::class)
             ->add('status', ChoiceType::class, [
                 'choices' => [

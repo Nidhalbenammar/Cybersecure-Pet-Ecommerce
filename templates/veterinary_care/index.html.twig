@@ -195,6 +195,46 @@
                 return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
             }
 
+            function getSafeWebsiteUrl(value) {
+                if (typeof value !== 'string') {
+                    return null;
+                }
+
+                const trimmedValue = value.trim();
+                if (trimmedValue === '') {
+                    return null;
+                }
+
+                try {
+                    const url = new URL(trimmedValue);
+
+                    if (url.protocol === 'http:' || url.protocol === 'https:') {
+                        return url.href;
+                    }
+                } catch (error) {
+                    return null;
+                }
+
+                return null;
+            }
+
+            function getSafePhoneHrefValue(value) {
+                if (typeof value !== 'string') {
+                    return null;
+                }
+
+                const trimmedValue = value.trim();
+                if (trimmedValue === '') {
+                    return null;
+                }
+
+                if (!/^[0-9+\s().-]+$/.test(trimmedValue) || !/\d/.test(trimmedValue)) {
+                    return null;
+                }
+
+                return trimmedValue;
+            }
+
             function showVeterinarians(data, userLat, userLon) {
 
                 vetMarkers.forEach(marker => map.removeLayer(marker));
@@ -239,12 +279,19 @@
                         vet.longitude
                     ]).addTo(map);
 
-                    marker.bindPopup(`<strong>${name.replace(/</g, '&lt;')}</strong><br>${address.replace(/</g, '&lt;')}`);
+                    const popupContent = document.createElement('div');
+                    const popupTitle = document.createElement('strong');
+                    popupTitle.textContent = name;
+                    popupContent.appendChild(popupTitle);
+                    popupContent.appendChild(document.createElement('br'));
+                    popupContent.appendChild(document.createTextNode(address));
+                    marker.bindPopup(popupContent);
 
                     vetMarkers.push(marker);
 
                     const phone = tags.phone || tags['contact:phone'];
-                    const website = tags.website || tags['contact:website'];
+                    const phoneHrefValue = getSafePhoneHrefValue(phone);
+                    const website = getSafeWebsiteUrl(tags.website || tags['contact:website']);
                     const hours = tags.opening_hours;
 
                     const card = document.createElement('article');
@@ -263,9 +310,9 @@
 
                     card.append(title, distance, addressText);
 
-                    if (phone) {
+                    if (phoneHrefValue) {
                         const phoneLink = document.createElement('a');
-                        phoneLink.href = `tel:${phone}`;
+                        phoneLink.href = `tel:${phoneHrefValue}`;
                         phoneLink.textContent = `Phone: ${phone}`;
                         phoneLink.className = 'd-block small mb-1';
                         card.appendChild(phoneLink);
